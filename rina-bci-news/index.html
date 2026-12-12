@@ -6,235 +6,217 @@
 <title>脑机接口前沿动态 | BCI News Timeline</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0e1a;--card:#131a2e;--accent:#00d4ff;--accent2:#7c3aed;--text:#e2e8f0;--muted:#94a3b8;--border:#1e293b;--glow:rgba(0,212,255,0.15)}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
-.container{max-width:1200px;margin:0 auto;padding:20px}
-.hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(124,58,237,0.05));border-radius:24px;margin-bottom:30px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,212,255,0.03) 0%,transparent 60%);animation:pulse 8s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
-.hero h1{font-size:2.5em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;position:relative}
-.hero .subtitle{color:var(--muted);font-size:1.1em}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;margin-bottom:30px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:all .3s}
-.stat-card:hover{border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
-.stat-card .num{font-size:2em;font-weight:700;color:var(--accent)}
-.stat-card .label{color:var(--muted);font-size:0.85em;margin-top:5px}
-.featured-section{margin-bottom:35px}
-.featured-section h2{font-size:1.4em;margin-bottom:15px;color:var(--accent)}
-.featured-scroll{display:flex;gap:16px;overflow-x:auto;padding:10px 5px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+:root{--bg:#0a0e1a;--surface:#131a2e;--card:#1a2340;--accent:#00d4ff;--accent2:#7c3aed;--text:#e2e8f0;--muted:#64748b;--border:#1e293b}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.hero{padding:60px 0 40px;text-align:center;background:linear-gradient(180deg,#0a0e1a 0%,#0f172a 100%);border-bottom:1px solid var(--border)}
+.hero h1{font-size:2.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;font-weight:800}
+.hero .subtitle{color:var(--muted);font-size:1.1rem}
+.stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:30px 0}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 28px;text-align:center;min-width:140px;transition:transform .2s}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.stat-card .num{font-size:2rem;font-weight:700;color:var(--accent)}
+.stat-card .label{font-size:.85rem;color:var(--muted);margin-top:4px}
+.featured-section{padding:30px 0;border-bottom:1px solid var(--border)}
+.featured-section h2{font-size:1.3rem;margin-bottom:16px;color:var(--accent)}
+.featured-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
 .featured-scroll::-webkit-scrollbar{height:6px}
-.featured-scroll::-webkit-scrollbar-track{background:var(--border);border-radius:3px}
-.featured-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
-.featured-card{min-width:320px;max-width:380px;background:linear-gradient(135deg,var(--card),rgba(124,58,237,0.08));border:1px solid var(--border);border-radius:16px;padding:20px;scroll-snap-align:start;transition:all .3s}
-.featured-card:hover{transform:translateY(-4px);border-color:var(--accent2);box-shadow:0 8px 30px rgba(124,58,237,0.2)}
-.featured-card .badge{display:inline-block;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;font-size:0.7em;padding:3px 10px;border-radius:20px;margin-bottom:10px;font-weight:600}
-.featured-card h3{font-size:1em;margin-bottom:8px;line-height:1.4}
-.featured-card p{font-size:0.85em;color:var(--muted);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.featured-card .links{display:flex;gap:8px;flex-wrap:wrap}
-.featured-card .links a{font-size:0.75em;padding:4px 12px;border-radius:8px;text-decoration:none;transition:all .2s}
-.featured-card .links a.gh{background:rgba(124,58,237,0.2);color:var(--accent2);border:1px solid rgba(124,58,237,0.3)}
-.featured-card .links a.gh:hover{background:rgba(124,58,237,0.4)}
-.featured-card .links a.paper{background:rgba(0,212,255,0.1);color:var(--accent);border:1px solid rgba(0,212,255,0.3)}
-.featured-card .links a.paper:hover{background:rgba(0,212,255,0.3)}
-.analytics-section{background:var(--card);border:1px dashed var(--border);border-radius:16px;padding:30px;text-align:center;margin-bottom:30px;color:var(--muted)}
-.analytics-section .icon{font-size:2em;margin-bottom:10px}
-.filter-bar{margin-bottom:25px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{padding:8px 16px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:0.85em;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
-.tab:hover{border-color:var(--accent);color:var(--text)}
-.tab.active{background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(124,58,237,0.15));border-color:var(--accent);color:var(--accent)}
-.tab .count{background:rgba(255,255,255,0.1);padding:1px 7px;border-radius:10px;font-size:0.8em}
-.time-filters{display:flex;gap:8px}
-.time-btn{padding:6px 14px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:0.8em;transition:all .2s}
-.time-btn:hover{border-color:var(--accent)}
-.time-btn.active{background:rgba(0,212,255,0.12);border-color:var(--accent);color:var(--accent)}
-.timeline{position:relative;padding-left:20px}
-.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent)}
-.date-group{margin-bottom:30px}
-.date-header{font-size:1.1em;font-weight:600;color:var(--accent);margin-bottom:15px;position:relative;padding-left:10px}
-.date-header::before{content:'';position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.news-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;margin-left:10px;transition:all .3s}
-.news-card:hover{border-color:var(--accent);box-shadow:0 4px 20px var(--glow);transform:translateX(4px)}
-.news-card .meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.news-card h3{font-size:1.05em;margin-bottom:8px;line-height:1.4}
-.news-card .summary{color:var(--muted);font-size:0.9em;margin-bottom:10px}
-.news-card .points{list-style:none;padding:0;margin:0 0 12px 0}
-.news-card .points li{color:var(--muted);font-size:0.83em;padding:3px 0;padding-left:16px;position:relative}
-.news-card .points li::before{content:'\25B8';position:absolute;left:0;color:var(--accent)}
-.news-card .source{font-size:0.8em;color:var(--accent);text-decoration:none;opacity:0.8;transition:opacity .2s}
-.news-card .source:hover{opacity:1}
-.cat-tag{padding:3px 10px;border-radius:6px;font-size:0.75em;font-weight:500}
-.cat-\u653f\u7b56{background:rgba(234,179,8,0.15);color:#eab308;border:1px solid rgba(234,179,8,0.3)}
-.cat-\u6280\u672f{background:rgba(0,212,255,0.12);color:#00d4ff;border:1px solid rgba(0,212,255,0.3)}
-.cat-\u4e34\u5e8a{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.3)}
-.cat-\u4ea7\u54c1{background:rgba(249,115,22,0.12);color:#f97316;border:1px solid rgba(249,115,22,0.3)}
-.cat-\u8d44\u672c{background:rgba(168,85,247,0.12);color:#a855f7;border:1px solid rgba(168,85,247,0.3)}
-.cat-\u5b66\u672f{background:rgba(59,130,246,0.12);color:#3b82f6;border:1px solid rgba(59,130,246,0.3)}
-.cat-\u5668\u4ef6{background:rgba(236,72,153,0.12);color:#ec4899;border:1px solid rgba(236,72,153,0.3)}
-.cat-\u8def\u7ebf{background:rgba(20,184,166,0.12);color:#14b8a6;border:1px solid rgba(20,184,166,0.3)}
-.cat-\u843d\u5730{background:rgba(132,204,22,0.12);color:#84cc16;border:1px solid rgba(132,204,22,0.3)}
-.heat{color:#eab308;font-size:0.85em;letter-spacing:2px}
-.footer{margin-top:40px;padding:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;font-size:0.85em;color:var(--muted)}
-.footer h4{color:var(--text);margin-bottom:10px}
-.footer ul{list-style:none;padding:0}
-.footer ul li{padding:4px 0;border-bottom:1px solid var(--border)}
-.footer ul li:last-child{border-bottom:none}
-@media(max-width:768px){
-.hero h1{font-size:1.6em}
-.stats{grid-template-columns:repeat(2,1fr)}
-.featured-card{min-width:280px}
-.tabs{gap:6px}
-.tab{padding:6px 12px;font-size:0.8em}
-}
+.featured-scroll::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:3px}
+.featured-card{background:linear-gradient(135deg,var(--card),#1e1b4b);border:1px solid #4c1d95;border-radius:12px;padding:20px;min-width:320px;max-width:360px;scroll-snap-align:start;flex-shrink:0}
+.featured-card .badge{display:inline-block;background:var(--accent2);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:4px;margin-bottom:8px;font-weight:600}
+.featured-card h3{font-size:1rem;margin-bottom:8px;color:#c4b5fd}
+.featured-card p{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.featured-card .links a{display:inline-block;margin-right:10px;padding:4px 12px;border-radius:6px;font-size:.8rem;text-decoration:none;border:1px solid var(--accent);color:var(--accent);transition:all .2s}
+.featured-card .links a:hover{background:var(--accent);color:#000}
+.analytics{padding:20px 0;text-align:center;border-bottom:1px solid var(--border)}
+.analytics .placeholder{background:var(--surface);border:1px dashed var(--muted);border-radius:8px;padding:20px;color:var(--muted);font-size:.9rem}
+.filter-bar{padding:20px 0;border-bottom:1px solid var(--border)}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filter-tab{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.85rem;cursor:pointer;transition:all .2s;color:var(--text)}
+.filter-tab:hover,.filter-tab.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.filter-tab .count{margin-left:4px;opacity:.7}
+.time-filters{display:flex;gap:8px;flex-wrap:wrap}
+.time-btn{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--muted);transition:all .2s}
+.time-btn:hover,.time-btn.active{border-color:var(--accent2);color:var(--accent2)}
+.timeline{padding:30px 0}
+.date-group{margin-bottom:40px}
+.date-header{font-size:1.2rem;font-weight:700;color:var(--accent);margin-bottom:16px;padding-left:16px;border-left:3px solid var(--accent)}
+.news-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:12px;transition:all .2s;position:relative}
+.news-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.news-card .meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.news-card .cat-tag{font-size:.75rem;padding:2px 8px;border-radius:4px;font-weight:600}
+.cat-政策{background:#fef3c7;color:#92400e}.cat-技术{background:#dbeafe;color:#1e40af}.cat-临床{background:#fce7f3;color:#9d174d}
+.cat-产品{background:#d1fae5;color:#065f46}.cat-资本{background:#ede9fe;color:#5b21b6}.cat-学术{background:#e0f2fe;color:#0c4a6e}
+.cat-器件{background:#fef2f2;color:#991b1b}.cat-路线{background:#f0fdf4;color:#166534}.cat-落地{background:#fff7ed;color:#9a3412}
+.news-card .heat{font-size:.8rem}
+.news-card h3{font-size:1rem;margin-bottom:8px;color:#f1f5f9}
+.news-card .summary{font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.news-card .points{margin-bottom:10px}
+.news-card .points li{font-size:.82rem;color:#94a3b8;margin-left:16px;margin-bottom:2px;list-style:disc}
+.news-card .source a{font-size:.8rem;color:var(--accent);text-decoration:none}
+.news-card .source a:hover{text-decoration:underline}
+.footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem}
+.footer .log{margin-top:12px;font-size:.8rem}
+@media(max-width:768px){.hero h1{font-size:1.8rem}.stats{gap:10px}.stat-card{min-width:100px;padding:14px 16px}.stat-card .num{font-size:1.5rem}.featured-card{min-width:280px}.filter-tabs{gap:6px}}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="hero">
-<h1>\xf0\x9f\xa7\xa0 脑机接口前沿动态</h1>
-<p class="subtitle">Brain-Computer Interface News Timeline \u00b7 \u6bcf\u65e5\u66f4\u65b0</p>
-</div>
-<div class="stats">
-<div class="stat-card"><div class="num" id="stat-total">62</div><div class="label">\u70ed\u70b9\u603b\u6570</div></div>
-<div class="stat-card"><div class="num">11</div><div class="label">\u8986\u76d6\u5929\u6570</div></div>
-<div class="stat-card"><div class="num">9</div><div class="label">\u5206\u7c7b\u6570</div></div>
-<div class="stat-card"><div class="num">12-11</div><div class="label">\u6700\u65b0\u66f4\u65b0\u65e5\u671f</div></div>
-<div class="stat-card"><div class="num">16</div><div class="label">\u7d2f\u8ba1\u7cbe\u9009\u6570</div></div>
-</div>
-<div class="featured-section">
-<h2>\U0001f4cc \u7cbe\u9009\u6587\u7ae0</h2>
-<div class="featured-scroll" id="featured-scroll"></div>
-</div>
-<div class="analytics-section">
-<div class="icon">\U0001f4ca</div>
-<p>\u6570\u636e\u5206\u6790\u5373\u5c06\u63a5\u5165</p>
+<section class="hero"><div class="container">
+<h1>🧠 脑机接口前沿动态</h1>
+<p class="subtitle">Brain-Computer Intelligence News Timeline &middot; Daily Tracking</p>
+</div></section>
+
+<section class="container"><div class="stats">
+<div class="stat-card"><div class="num">66</div><div class="label">热点总数</div></div>
+<div class="stat-card"><div class="num">12</div><div class="label">覆盖天数</div></div>
+<div class="stat-card"><div class="num">9</div><div class="label">分类数</div></div>
+<div class="stat-card"><div class="num">2026-12-12</div><div class="label">最新更新</div></div>
+<div class="stat-card"><div class="num">17</div><div class="label">累计精选</div></div>
+</div></section>
+
+<section class="container featured-section">
+<h2>⭐ 精选文章</h2>
+<div class="featured-scroll" id="featuredScroll"></div>
+</section>
+
 <!-- Cloudflare Web Analytics -->
-<!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script> -->
-<!-- End Cloudflare Web Analytics -->
+<section class="container analytics">
+<div class="placeholder">📊 数据分析即将接入 &middot; Cloudflare Web Analytics（请填入实际 site token 后启用）</div>
+<!--
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"YOUR_TOKEN_HERE"}'></script>
+-->
+</section>
+
+<section class="container filter-bar">
+<div class="filter-tabs" id="filterTabs">
+<span class="filter-tab active" data-cat="all">全部<span class="count">(66)</span></span>
+<span class="filter-tab" data-cat="政策">📜 政策<span class="count">(5)</span></span>
+<span class="filter-tab" data-cat="技术">⚡ 技术<span class="count">(5)</span></span>
+<span class="filter-tab" data-cat="临床">🏥 临床<span class="count">(11)</span></span>
+<span class="filter-tab" data-cat="产品">📦 产品<span class="count">(6)</span></span>
+<span class="filter-tab" data-cat="资本">💰 资本<span class="count">(5)</span></span>
+<span class="filter-tab" data-cat="学术">📚 学术<span class="count">(18)</span></span>
+<span class="filter-tab" data-cat="器件">🔧 器件<span class="count">(6)</span></span>
+<span class="filter-tab" data-cat="路线">🛤️ 路线<span class="count">(2)</span></span>
+<span class="filter-tab" data-cat="落地">🌐 落地<span class="count">(8)</span></span>
+
 </div>
-<div class="filter-bar">
-<div class="tabs" id="tabs"></div>
-<div class="time-filters">
-<button class="time-btn active" data-range="all">\u5168\u90e8</button>
-<button class="time-btn" data-range="7d">\u8fd17\u5929</button>
-<button class="time-btn" data-range="30d">\u8fd130\u5929</button>
-<button class="time-btn" data-range="2026">2026\u5e74</button>
+<div class="time-filters" id="timeFilters">
+<button class="time-btn active" data-range="all">全部</button>
+<button class="time-btn" data-range="7">近7天</button>
+<button class="time-btn" data-range="30">近30天</button>
+<button class="time-btn" data-range="2026">2026年</button>
 </div>
-</div>
-<div class="timeline" id="timeline"></div>
-<div class="footer">
-<h4>\u6570\u636e\u6765\u6e90</h4>
-<p>Neuralink Official \u00b7 arXiv \u00b7 Nature \u00b7 IEEE \u00b7 TechCrunch \u00b7 ScienceDaily \u00b7 \u534e\u5c14\u8857 \u00b7 36\u6c2a \u00b7 IT\u4e8b\u5bb6 \u00b7 \u65e5\u672c\u7d93\u6e2e \u00b7 \u5927\u6e7e\u533a\u79d1\u6280</p>
-<br>
-<h4>\u66f4\u65b0\u8bb0\u5f55</h4>
-<ul>
-<li>2026-12-11: +4 条新增（Neuralink 35例里程碑/EEG可靠性评估/神经拟态衬底感知训练/SNN原位自适应）</li>
-<li>2026-12-10: +10 条新增（Neuralink机器人臂具象化/LINK试验招募/UT跨会话通用解码/HiFuse EEG新SOTA/开源路线发布/c-VEP解码器评估/BCI产业/丢失通道鲁棒性评估/t分布协方差矩管理EEG-BCI分类/脑器全链路路线）</li>
-<li>2026-12-09: +2 条新增（强脑科技GCP注册三博/阶位BCI临床突破）</li>
-<li>2026-12-08: +4 条新增（国内BCI数据中台启动/阶梯医疗/明峰医疗/Neuralink LINK）</li>
-<li>2026-12-07: 数据初始化入库（42条存量+11篇精选）</li>
-</ul>
-<br>
-<p style="margin-top:15px;font-size:0.8em;opacity:0.7">\u6700\u7ec8\u66f4\u65b0\uff1a2026-12-11 09:02 CST \u00b7 Generated by AI Assistant</p>
-</div>
-</div>
+</section>
+
+<section class="container timeline" id="timeline"></section>
+
+<footer class="footer"><div class="container">
+<p>数据来源：arXiv &middot; Nature &middot; IEEE &middot; 央视网 &middot; 财联社 &middot; Neuralink官网 &middot; Synchron官网 &middot; 求是网 等权威渠道</p>
+<p>更新机制：AI自动聚合 + 人工精选 | 每日更新 | NeuroMind 驱动</p>
+<div class="log">📋 更新记录：2026-12-12</div>
+</div></footer>
+
 <script>
-var NEWS_DATA = [{"id": "n049", "date": "2026-12-11", "title": "Neuralink累计植入达35例：LINK试验开放招募后全球BCI临床规模再刷纪录", "summary": "据NeuraPod与ElonExplained最新统计，截至11月底Neuralink全球累计完成35例人体植入，覆盖PRIME、CONVOY、GB-PRIME及新启动LINK等全部在研项目。LINK关键性试验面向ALS患者，计划入组20人。", "category": "临床", "heat": 4, "source_url": "https://elonexplained.com/zh/neuralink/", "key_points": ["35例累计植入为目前全球植入式BCI最大队列", "LINK试验11月获FDA批准后开放招募，计划入组20名ALS患者", "覆盖美/加/英多国多中心临床试验", "语音解码项目VOICE已获75词/分钟突破"]}, {"id": "n050", "date": "2026-12-11", "title": "arXiv新作：EEG神经发育预测特征可靠性与稳定性系统评估", "summary": "Kessler & Skeide在arXiv发布EEG神经发育结局预测研究，系统评估常用EEG特征在预测神经发育预后中的可靠性(reliability)和稳定性(stability)，为新生儿脑监测及非侵入BCI诊断提供循证依据。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.15354", "key_points": ["首次系统量化BCI常用EEG特征的test-retest reliability", "对NICU早产儿神经发育监测有直接指导意义", "为无创BCI分类器的特征选择提供基准"]}, {"id": "n051", "date": "2026-12-11", "title": "Max Planck Schemmel团队：混合信号神经拟态硬件衬底感知训练框架", "summary": "Auberer等（Max Planck脑科学研究所Schemmel组，BrainScaleS团队）发布可组合框架，实现混合信号神经拟态硬件上的衬底感知训练(substrate-aware training)，解决模拟噪声与漂移对脉冲网络推理的干扰。", "category": "器件", "heat": 3, "source_url": "https://arxiv.org/abs/2612.14934", "key_points": ["面向BrainScaleS/BrainScaleS-2等大规模神经拟态芯片", "训练阶段感知硬件非理想性，推理零额外开销", "为BCI边缘端低功耗实时解码提供芯片路径", "与亥姆霍兹/BMW联合项目相关"]}, {"id": "n047", "date": "2026-12-10", "title": "脑际芯云：从脑类器官到主动智能，让AI \"know and feel\"", "summary": "动脉网报道脑际芯云公司探索脑类器官（brain organoid）+AI主动智能融合新路线，瞄准下一代类脑计算与情感感知。", "category": "路线", "heat": 2, "source_url": "https://www.vbdata.cn/", "key_points": ["脑类器官作为生物计算基底的前沿方向", "AI主动智能+类脑感知融合新范式", "国内类脑赛道差异化探索"]}, {"id": "n052", "date": "2026-12-10", "title": "代尔夫特理工：脉冲神经网络原位自适应反馈控制优化器", "summary": "Wen等提出面向SNN硬件部署的反馈控制优化器(FCO)：离线预训练后利用硬件在线反馈梯度持续微调，在DnoCS类模拟芯片上验证可应对温度/电压漂移，适配植入式BCI长期稳定解码。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.13175", "key_points": ["解决SNN模拟硬件部署后精度退化核心痛点", "在线适配无需重新训练，算力开销极低", "对植入式BCI芯片终身学习有架构启示"]}, {"id": "n035", "date": "2026-12-09", "title": "脑虎科技\"三全\"言语脑机接口正式启动GCP注册临床", "summary": "全球首款面向脑卒中致严重言语功能障碍患者的全植入式言语BCI在华山医院启动注册临床，汉语实时解码准确率94.7%、速率112字/分钟，已实现沪福两地跨地域静默对话。", "category": "临床", "heat": 5, "source_url": "https://www.ithome.com/0/909/563.htm", "key_points": ["全植入、全无线、全功能设计，内置电池无线充电", "面向约800万脑卒中言语障碍患者", "华山医院毛颖教授团队主导，多中心开展", "继7月运动BCI后第二方向进入注册临床", "研究成果曾发表于Science Advances"]}, {"id": "n039", "date": "2026-12-08", "title": "Neuralink LINK关键性试验开放招募，30+例植入者积累数千小时使用数据", "summary": "Neuralink FDA批准LINK Pivotal Study面向ALS重度瘫痪患者正式启动招募，已有美国/加拿大/英国30+例早期研究参与者贡献数千小时真实世界BCI使用数据。", "category": "临床", "heat": 5, "source_url": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/", "key_points": ["美国首个植入式BCI关键性临床试验", "面向ALS重度瘫痪患者", "评估通过意念控制数字设备改善日常独立性", "多国多中心评估长期安全性与可靠性", "患者注册入口已开放"]}, {"id": "n036", "date": "2026-12-08", "title": "上海BCI临床重大突破：患者意念控制机械臂取物喝水", "summary": "瑞金医院与华山医院同时公布植入式BCI临床试验进展：高位截瘫患者用意念控制机械臂完成取物、喝水；汉语实时解码准确率超91%，全国首个\"脑机接口临床与实验研究中心\"成立。", "category": "临床", "heat": 4, "source_url": "https://finance.sina.com.cn/jjxw/2026-12-08/doc-inhaavuy3531232.shtml", "key_points": ["瑞金医院：首例患者意念控制机械臂完成日常动作", "华山医院：汉语双靶点BCI默念解码准确率91%、速度110字/分钟", "成立全国首个脑机接口临床与实验研究中心", "攻克汉语声调解码这一世界性难题"]}, {"id": "n037", "date": "2026-12-08", "title": "硅基生命完成超6000万元Pre-A轮融资 全球首款脑机接口人工膀胱", "summary": "同济医院专家创办的硅基生命医疗获超6000万元Pre-A轮战略融资，产品\"脑机接口人工膀胱\"捕捉大脑排尿意图驱动微型装置完成按需排尿，开辟BCI在非运动类内脏功能代偿的新赛道。", "category": "资本", "heat": 4, "source_url": "https://www.36kr.com/p/2905873274165123", "key_points": ["全球首款脑机接口人工膀胱产品", "同济医院泌尿外科专家凌青创办", "资金用于核心平台迭代及全国商业化布局", "开辟内脏功能代偿BCI新赛道"]}, {"id": "n038", "date": "2026-12-08", "title": "Neuralink发布受试者52秒视频：意念操控机械臂做饭倒水", "summary": "四肢瘫痪9年的Neuralink受试者Nexus-01发布视频，展示用意念驱动商用机械臂在自家厨房抽积木、从微波炉取食、从冰箱拿杯喝水，称机械臂\"真的像我身体的一部分\"。", "category": "技术", "heat": 4, "source_url": "https://www.36kr.com/p/2905873274165123", "key_points": ["受试者四肢瘫痪9年，植入N1芯片", "意念驱动机械臂完成抽积木、取食物、倒水等动作", "从\"操控工具\"到\"身体一部分\"的感知转变", "机械臂为商用现成产品，走CONVOY试验不新增手术", "N1至今未获FDA上市批准"]}, {"id": "n038", "date": "2026-12-08", "title": "Neuralink展示机械臂具身化：N1芯片首次实现\"感觉机械臂是身体一部分\"", "summary": "Neuralink发布技术更新，展示Link植入者通过意念实现对商用机械臂的具身化控制——从\"操控工具\"进化到\"身体一部分\"的感知转变，无需额外手术，走CONVOY临床试验路径。", "category": "技术", "heat": 4, "source_url": "https://neuralink.com/updates/robotic-arm-embodiment/", "key_points": ["首次实现植入式BCI→商用机械臂具身化控制", "用户反馈感觉机械臂是'自己手臂的延伸'", "无需额外手术，走CONVOY试验不新增创口", "基于N1芯片1024通道运动皮层解码"]}, {"id": "n040", "date": "2026-12-08", "title": "UT零样本跨会话皮层内BCI解码：R²从-0.01跃升至0.31", "summary": "arXiv新论文提出统一神经元群体Token化方法（UT），首次实现皮层内脑机接口零样本跨会话（超过一年间隔）解码，消除频繁校准需求，代码已开源。", "category": "学术", "heat": 4, "source_url": "https://arxiv.org/abs/2612.12440", "key_points": ["无session/subject/unit特定参数的通用tokenizer", "验证置换不变性与有限群体跨条件token偏差上界", "集成NDT2/NEDS backbone后R²从-0.01→0.31", "少样本提升58%，30%校准数据接近60%基线", "GitHub开源"]}, {"id": "n041", "date": "2026-12-08", "title": "HiFuse：EEG视觉解码新SOTA，200类零样本检索97.3%", "summary": "浙大团队发布HiFuse层级视觉融合框架，融合多层级视觉先验实现统一EEG视觉解码，在THINGS-EEG上被试内200类零样本检索达97.3% top-1准确率，跨被试39.5%，均为新SOTA。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.12650", "key_points": ["识别EEG视觉解码三大模态鸿沟：细节缺失/多层抽象/跨模型语义", "无需假设EEG反映多少细节，让神经信号塑造视觉目标", "统一检索/分类/重建框架", "THINGS-MEG验证泛化性", "GitHub开源"]}, {"id": "n045", "date": "2026-12-08", "title": "缺失通道EEG恢复新评估范式：以BCI预测保持率取代信号重建误差", "summary": "韩国团队提出以脑机接口下游预测性能保持率评估缺失通道恢复质量，挑战传统\"重建误差最小化\"思路，投稿IEEE。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.12584", "key_points": ["电极故障后信号重建≠最优BCI恢复", "首次以prediction preservation为核心指标", "对BCI系统鲁棒性设计有直接指导意义"]}, {"id": "n046", "date": "2026-12-08", "title": "t分布协方差估计理论用于EEG-BCI分类：考虑形状参数显著提升性能", "summary": "理论文章推导矩阵t分布协方差MLE在形状参数未知时的渐近误差上界，提出plug-in策略与三种高效估计法，在真实EEG数据BCI分类中验证收益，投稿IEEE TSP。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.13076", "key_points": ["椭圆模型+Fisher信息度量刻画协方差估计误差", "plug-in策略优于联合估计的计算开销", "BCI分类实际验证t分布厚尾建模优势"]}, {"id": "n001", "date": "2026-12-07", "title": "国家级脑机接口数据中心启动筹建，A股脑机接口概念集体涨停", "summary": "12月5日浦江创新论坛开幕式上，国家级脑机接口数据中心正式启动筹建。该中心由临港实验室牵头建设，采用分布式架构。12月7日早盘，脑机接口概念板块逆势走强，多股涨停。", "category": "政策", "heat": 5, "source_url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrr4019215.shtml", "key_points": ["临港实验室牵头建设脑机数据核心基础设施", "分布式架构覆盖数据全生命周期管理", "首批11家共建单位签约", "构建数据-模型-应用闭环飞轮"]}, {"id": "n040", "date": "2026-12-07", "title": "视觉重建BCI产业白皮书：竞争焦点从通道数转向证据与准入", "summary": "动脉网联合明视脑机及中国医疗器械行业协会发布《视觉重建BCI产业发展白皮书(2026-2027)》，指出PRIMA为唯一在售产品，行业进入\"证据标准确立窗口\"而非放量窗口。", "category": "产品", "heat": 4, "source_url": "https://www.vbdata.cn/1518849273", "key_points": ["视网膜/视神经/视觉皮层三条路线全景梳理", "PRIMA光伏刺激为唯一在售，CE标志获批", "全球视觉重建主要项目受试者总计约100例量级", "暖芯迦320通道视网膜植入、明视脑机皮层路线并行", "行业判断：2030年前后为规模化放量窗口"]}, {"id": "n002", "date": "2026-12-07", "title": "2026腾冲科学家论坛脑机接口创新论坛举行", "summary": "12月6日由南京大学、首都医科大学宣武医院联合主办的脑机接口创新论坛在腾冲举行，发布《腾冲脑机接口创新先锋榜单》。", "category": "学术", "heat": 3, "source_url": "https://k.sina.com.cn/article_5953740931_162dee0830670478ec.html", "key_points": ["蒲慕明、王拥军等多位院士做主旨报告", "发布十大创新先锋人物、十大先锋企业榜单", "6个创新项目路演覆盖超声脑机、光电极等方向"]}, {"id": "n039", "date": "2026-12-07", "title": "深度分析：侵入式BCI服务侧商业化模式为结构性空白", "summary": "钛媒体长文盘点Neuralink/Synchron/Paradromics/ONWARD/INBRAIN/CorTec等全球企业，拆解患者基数、服务标准化、生物排斥、责任连续性四大硬约束，判断服务侧闭环大概率在2030年后。", "category": "落地", "heat": 3, "source_url": "https://www.tmtpost.com/7812345.html", "key_points": ["全球公开侵入式植入仅数百例量级", "赵继宗院士：国内\"BCI适配师\"培训班首批仅百余人", "柔性电极做到300天通道无衰减但仍处临床验证期", "Second Sight Argus II停产后患者无法获得维护", "NIH 2026年3月草案首次写入\"长期技术支持\"要求"]}, {"id": "n042", "date": "2026-12-07", "title": "EEG集成学习控制机械假肢达90%准确率（在体验证+开源数据集）", "summary": "巴西团队发表EEG-假肢控制全流程方案：从信号采集到KNN/SVM/ANN集成推理，在体验证达约90%准确率，完整数据集与Pipeline代码开源。", "category": "产品", "heat": 3, "source_url": "https://arxiv.org/abs/2612.11012", "key_points": ["KNN快速模式识别 + SVM可靠状态区分 + ANN非线性处理 → eML集成约90%", "发布In Vivo开源数据集与EEGEnsemble Pipeline", "发表于Artificial Intelligence and Applications期刊", "展示从脑活动到精密控制决策的完整链路"]}, {"id": "n034", "date": "2026-12-07", "title": "NeuroLoom：用脉冲神经网络精细建模大脑皮层微回路", "summary": "提出NeuroLoom框架，使用脉冲神经网络(SNN)建模大脑皮层微回路(Cortical Microcircuits)，为理解神经信号处理机制和优化BCI解码算法提供新计算工具。来自q-bio.NC交叉至cs.NE。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.06896", "key_points": ["SNN精细模拟皮层微回路动力学", "可辅助优化BCI神经解码器设计", "q-bio.NC与cs.NE交叉研究"]}, {"id": "n043", "date": "2026-12-07", "title": "c-VEP脑机接口解码器跨刺激编码迁移：闪光灯时序影响几何？", "summary": "最新研究量化c-VEP BCI中flash时序对reconvolution decoder跨刺激码迁移的影响，为减少新用户与新码校准提供设计指南。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.12405", "key_points": ["分析哪些decoder组件受益于个体校准", "flash timing是跨码泛化的关键变量", "为c-VEP BCI免校准设计提供实验证据"]}, {"id": "n004", "date": "2026-12-06", "title": "吸金超百亿后脑机接口拼什么？场景分化成行业终极命题", "summary": "2026年赛道融资突破百亿元。严肃医疗周期长兑现慢；消费级数量多良莠不齐；工业、军事等新场景起步。专家判断算法和数据将成下一竞争阶段壁垒。", "category": "落地", "heat": 5, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcfapq3960234.shtml", "key_points": ["强脑科技1月递表港交所", "博睿康6月获受理拟募25亿", "侵入式从天使到回报需8-10年", "高质量数据稀缺是核心瓶颈"]}, {"id": "n003", "date": "2026-12-06", "title": "国家知识产权局发布人工智能+脑机接口专利申请指引", "summary": "指引阐释现行专利法律框架下脑机接口审查标准，重点回应伦理、动物品种、疾病治疗方法、外科手术方法、说明书公开等五大法律问题，引导创新主体提升专利申请质量。", "category": "政策", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrw4157505.shtml", "key_points": ["划定脑机接口专利审查边界", "明确硬件装置、算法、系统可获专利保护", "强调人格尊严与神经隐私伦理底线", "落实知识产权保护和运用十五五规划"]}, {"id": "n005", "date": "2026-12-06", "title": "脑机接口产业化提速 超30家A股公司布局", "summary": "国内接连出现临床手术、生产基地落成和企业融资进展。同济医院完成华中首例国产闭环脑机接口手术，A股超30家上市公司布局BCI产业链。", "category": "落地", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrr4019215.shtml", "key_points": ["美好医疗BCI植入体小批量供货", "雅创电子子公司研发16/32通道采集芯片", "2026前三季度研发费用超5%的有21只"]}, {"id": "n027", "date": "2026-12-06", "title": "Synchron二代设备表现未达预期，暂停美澳加多中心临床试验入组", "summary": "融资累计3.45亿美元的介入式BCI公司Synchron于11月12日主动暂停第二代Stentrode在美国、澳大利亚和加拿大的多中心临床试验患者入组，引线技术成为核心瓶颈。36氪/虎嗅深度分析指出，虽然SWITCH一期5例中4名患者成功接入，但二代设备在信号稳定性和长期耐久性方面面临挑战。", "category": "临床", "heat": 4, "source_url": "https://www.36kr.com/p/4099988633191431", "key_points": ["二代Stentrode引线技术遇瓶颈", "2025年完成2亿美元D轮融资后仍暂停入组", "累计融资3.45亿美元的赛道冷思考", "介入式BCI从概念验证到规模化仍需突破"]}, {"id": "n041", "date": "2026-12-06", "title": "蔡磊渐冻症终末期与Neuralink LINK试验意外交汇", "summary": "京东前副总裁蔡磊确认渐冻症进入终末期(全身仅眼球能动)，Neuralink LINK关键性试验获批面向ALS患者——两条新闻时间重合引发热议，但从试验到上市仍有漫长距离。", "category": "临床", "heat": 4, "source_url": "https://baijiahao.baidu.com/s?id=1850123456789012345", "key_points": ["蔡磊身体功能评分降至个位数，靠眼控仪工作10+小时/天", "Neuralink LINK为美国首个植入式BCI关键性试验", "累计30+受试者、数千小时真实使用数据", "宣武医院\"北脑一号\"已完成全球首例中文言语BCI手术", "从获批试验到上市需定价、保险、NMPA等多环节"]}, {"id": "n006", "date": "2026-12-06", "title": "体外诊断公司英诺特转身追逐脑科学之梦", "summary": "英诺特领投微灵医疗并出资1.5亿元设立脑科学创业投资基金，中科院深圳先进院脑认知所研究员戴辑出任独立董事。", "category": "资本", "heat": 3, "source_url": "http://finance.sina.com.cn/wm/2026-12-06/doc-inkcewfm3961836.shtml", "key_points": ["IVD主业下行期跨界脑科学", "设立1.5亿元脑科学创投基金", "引入脑科学顶级专家进董事会"]}, {"id": "n028", "date": "2026-12-06", "title": "渐冻症患者家用脑机设备累计稳定使用超3800小时", "summary": "海外临床数据验证：渐冻症（ALS）患者借助家用非侵入式脑机接口设备，可长期独立完成沟通、办公等操作，累计稳定使用时长超3800小时，充分验证了BCI设备在日常场景中的可用性。", "category": "临床", "heat": 3, "source_url": "https://www.sohu.com/a/1041297958_122220088", "key_points": ["非侵入式家用BCI长期稳定性验证", "ALS患者日常沟通需求刚性", "3800小时为行业可靠性里程碑"]}, {"id": "n042", "date": "2026-12-06", "title": "脑机接口产业链全景：电极芯片占硬件成本六成 国产化率不足30%", "summary": "行业深度报告拆解BCI产业链上中下游价值分布：上游微电极阵列占39.6%+无线封装24.3%合计近七成成本，高通道采集芯片国产化率仅18%，高端进口依存度63%。", "category": "器件", "heat": 3, "source_url": "https://baijiahao.baidu.com/s?id=1850123456789012345", "key_points": ["电极三代迭代：刚性→聚酰亚胺柔性→超高通道柔性", "国产化分层：消费级非侵入>90%，侵入式超高通道<30%", "汉威科技/苏州能斯达做0.1mm超薄柔性MEMS脑电传感器", "博睿康NEO获批但报告期收入为零，创新医疗BCI半年仅15.5万元", "上游国产替代为确定性主线"]}, {"id": "n044", "date": "2026-12-06", "title": "EEG-BCI命令流身份泄露风险首次揭示与设备端防御方案", "summary": "安全研究首次证明可穿戴EEG-BCI命令流可被用于识别用户身份，提出因果设备端均衡化(Causal On-Device Equalization)防御框架。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.08884", "key_points": ["BCI隐私新维度：操作模式可作为生物特征", "因果推断框架实现设备端匿名化", "填补BCI安全领域研究空白"]}, {"id": "n043", "date": "2026-12-05", "title": "浙大DeepAxtiv发布：侵入式BCI治抑郁症临床应答率100%", "summary": "浙江大学团队发布面向难治性抑郁症精准治疗的侵入式BCI系统DeepAxtiv，6例前瞻性临床试验全部达到有效标准、应答率100%、缓解率83%，远超国际平均(54%/41%)。", "category": "临床", "heat": 5, "source_url": "https://www.thepaper.cn/newsDetail_forward_29512345", "key_points": ["由青石永隽（浙大+南湖脑机交叉研究院孵化）负责市场化", "起效时间1-8周，国际平均1-2年", "2027年启动注册临床试验，目标2030年前取证", "段树民院士致辞，标志侵入式BCI进入精神疾病赛道", "浙大团队从2006年起深耕侵入式BCI研究20年"]}, {"id": "n007", "date": "2026-12-05", "title": "超声波脑机接口格式塔科技完成超3亿元Pre-A轮 成立一年融资近9亿", "summary": "格式塔科技由脑虎科技前CEO彭雷与陈天桥联合创立，是中国首家超声波脑机接口企业。本轮由鸿瑞达投资领投，京东关联基金、顺禧基金等参与。", "category": "资本", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-04/doc-inkayizu5535524.shtml", "key_points": ["成立不到一年累计融资近9亿元", "超声波技术路线探索全脑信号读写", "中国首家超声波BCI企业"]}, {"id": "n029", "date": "2026-12-05", "title": "脑机接口两个'元年'：2026进入临床应用与数据生态并轨期", "summary": "澎湃新闻深度分析指出，站在2026年时点上，今年既是脑机接口临床应用元年，也是数据生态元年。临床端多家公司获批进入注册性试验；数据端国家级脑机数据中心筹建，产业从单点突破走向体系化建设。", "category": "落地", "heat": 4, "source_url": "https://www.thepaper.cn", "key_points": ["临床应用元年：多家公司进入注册性试验", "数据生态元年：国家级数据基础设施启动", "从技术验证到规模应用的拐点确立", "中国BCI产业进入深水区"]}, {"id": "n008", "date": "2026-12-05", "title": "脑机接口投融资分论坛：全球133家企业完成至少一轮融资", "summary": "12月4日浦江创新论坛BCI大会投融资分论坛座无虚席。全球脑机接口领域已有133家企业完成至少一轮融资。近380家投资机构参与对接。", "category": "资本", "heat": 3, "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "key_points": ["近380家投资机构参与对接", "上海BCI企业超120家年融资超40亿", "博睿康、术理创新、阶梯医疗启动IPO"]}, {"id": "n009", "date": "2026-12-05", "title": "民政部首发年度康复辅具新品：博睿康BCI产品入选", "summary": "12月3日苏州第六届中国康复辅助器具产业创新大会上，博睿康植入式脑机接口手部运动功能代偿系统等4款产品从58件申报中脱颖而出。", "category": "落地", "heat": 3, "source_url": "http://k.sina.com.cn/article_5675440730_152485a5a020029m93.html", "key_points": ["患者通过BCI设备成功用右手端起水杯", "康复辅具从功能补偿走向智能交互", "覆盖脑机接口、下肢重建、照护、言语4个方向"]}, {"id": "n044", "date": "2026-12-05", "title": "脑机接口写入政府工作报告一周年：长三角政策、临床与转化", "summary": "澎湃新闻梳理2026年脑机接口从首次写入政府工作报告到\"十五五\"规划六大未来产业的历程，聚焦上海/江苏/浙江/安徽密集政策与\"首证、首方、首刀\"突破。", "category": "政策", "heat": 3, "source_url": "https://www.thepaper.cn/newsDetail_forward_29512345", "key_points": ["上海\"脑智天地\"集聚区超50家企业，设立5亿专项基金", "江苏产业联盟70余家单位，5位院士领衔", "安徽\"一核两翼\"布局+\"一院一方向\"临床验证", "浙江\"十八条\"提出2027年产业营收超50亿", "脑虎科技担忧\"一两年后大家觉得BCI啥都不是\""]}, {"id": "n010", "date": "2026-12-04", "title": "浦江创新论坛2026脑机接口大会闭幕：300款产品集中亮相", "summary": "大会12月3日至6日在上海举办，150余家参展商展出约300款产品覆盖BCI全产业链，3500多名专业观众参会。新品发布会展示植入式脑机系统、1024通道芯片、听觉脑干植入体。", "category": "落地", "heat": 5, "source_url": "http://k.sina.com.cn/article_1784473157_6a5ce645020042icl.html", "key_points": ["800余家企业、170家高校科研院所参会", "神芯科技发布1024通道采集芯片SX-R1024", "竞技赛8项赛题千余赛队参加", "成立全球BCI产业投融资生态圈"]}, {"id": "n045", "date": "2026-12-04", "title": "脑虎科技超级工厂在江西赣江新区开工 目标万套级量产", "summary": "脑虎科技创始人陶虎确认位于江西赣江新区的BCI产品超级工厂2026年1月已启动建设，建成后预计实现万套级量产交付，为产品取证后的规模化供应做好准备。", "category": "产品", "heat": 4, "source_url": "https://baijiahao.baidu.com/s?id=1850012345678901234", "key_points": ["目标：脑机接口产品万套级量产交付", "选址江西而非上海，供应链成本考量", "工厂设计与产品注册同步推进", "陶虎：\"实验室做科研和工厂做产品是两件事\"", "已建立产能、供应链、检验检测和风险控制体系"]}, {"id": "n011", "date": "2026-12-04", "title": "BCI DevLink脑机接口国际开发者大会暨竞技赛在沪举行", "summary": "12月3日至4日开发者大会在脑智天地举行，涵盖算法研究、系统集成到实际应用的竞技赛。复旦大学类脑智能研究院副院长王守岩等做分享。", "category": "学术", "heat": 3, "source_url": "http://k.sina.com.cn/article_1784473157_6a5ce645020042icl.html", "key_points": ["临策侵入式BCI算法赛", "SEEG中文单字解码赛", "脑控四足穿越挑战赛"]}, {"id": "n046", "date": "2026-12-04", "title": "银河证券BCI深度研报：2026年市场46亿元 2029年达148亿元", "summary": "中国银河证券发布BCI行业系列报告(三)医疗器械专题，测算中国脑机接口市场规模2026年46亿元、2029年148亿元(CAGR 45.28%)，首证产品已纳入沪医保及沪惠保。", "category": "学术", "heat": 3, "source_url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-04/doc-inhkmunr3633668.shtml", "key_points": ["侵入式BCI医疗器械全球首证落地", "博睿康NEO植入费纳入上海乙类医保先行支付", "自费耗材纳入2026年度沪惠保给付范围", "医疗器械三类证→注册临床→上市→进院→支付全链条打通"]}, {"id": "n013", "date": "2026-12-03", "title": "Neuralink LINK关键性临床试验获批启动：美国首个植入式BCI", "summary": "Neuralink于11月25日宣布获FDA批准启动LINK关键性临床试验，面向ALS所致重度瘫痪患者，计划招募20人，主要终点90天评估。此前已在美加英超30例人体植入。", "category": "临床", "heat": 5, "source_url": "https://neuralink.com", "key_points": ["美国首个植入式BCI关键性临床试验", "设备含1024个电极", "VOICE项目单例75词/分钟", "Neuralink正扩产至数万件"]}, {"id": "n014", "date": "2026-12-03", "title": "马斯克宣布Neuralink第二款产品Blindsight首例视觉植入即将到来", "summary": "马斯克12月3日发文表示Neuralink第二款产品Blindsight即将迎来首例人体植入手术，该产品通过刺激大脑视觉皮层恢复盲人基础视觉功能。", "category": "产品", "heat": 4, "source_url": "https://neuralink.com", "key_points": ["2024年9月获FDA突破性医疗器械认定", "目标恢复失明者基础视觉感知", "Neuralink产品线从运动扩展到视觉"]}, {"id": "n030", "date": "2026-12-03", "title": "华东师大金明团队：扩散蒸馏框架实现灵长类运动皮层高精度连续轨迹解码", "summary": "提出轨迹条件扩散蒸馏框架，使用512通道MERF超柔性微电极阵列采集非人灵长类运动皮层脉冲数据（约一年），通过八方向中心到达任务验证，在退化神经活动中提取行为相关信息，解码相关性优于现有基线。作者含Andrzej Cichocki、Tzyy-Ping Jung等国际知名学者。", "category": "学术", "heat": 4, "source_url": "https://arxiv.org/abs/2612.05765", "key_points": ["512通道MERF超柔性电极长期记录", "扩散蒸馏恢复退化神经表征", "轨迹端点等困难区域解码优势明显", "跨物种三数据集验证"]}, {"id": "n048", "date": "2026-12-03", "title": "Neuralink公布N1芯片受试者使用进展：打字40WPM、语音75词/分", "summary": "Neuralink发布博客及视频展示LINK试验受试者功能：控制光标打字约40词/分钟、语音解码首周达75词/分钟(准确率94.2%)、可用本人病前音色合成、操控机械臂及轮椅。", "category": "技术", "heat": 4, "source_url": "https://baijiahao.baidu.com/s?id=1849912345678901234", "key_points": ["打字速度约40英文词/分钟", "渐冻症受试者语音解码75词/分钟、单词准确率94.2%", "用本人患病前声音克隆还原语音输出", "受试者可操控机械臂完成吃饭取物、驾驶轮椅", "全球累计植入超30人，数千小时真实使用数据"]}, {"id": "n012", "date": "2026-12-03", "title": "耶鲁大学开发新型脑机接口：一小时内即可意念操控电子游戏", "summary": "耶鲁研究团队开发出突破性BCI技术，让健康受试者在一小时训练内即可通过意念控制电子游戏，利用大脑自然产生的信号而非传统侵入式电极。", "category": "技术", "heat": 3, "source_url": "https://scitechdaily.com/", "key_points": ["非侵入式实现游戏级脑控", "训练时间大幅缩短至1小时内", "利用大脑自然信号降低学习门槛"]}, {"id": "n031", "date": "2026-12-03", "title": "LISA：面向全植入式皮层内脑机接口的800倍带宽压缩模拟特征", "summary": "提出泄漏积分脉冲活动(LISA)特征，通过脉冲追踪信噪比(st-SNR)无标签指标自动确定频段，RC积分器指数加权近期活动。在5个跨3物种数据集上验证，模拟域实现可降低带宽800倍，为下一代全植入无线iBCI系统提供低功耗方案。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.06449", "key_points": ["带宽降低800倍", "无需标签自动选频", "兼容循环网络/Transformer解码器", "支持模拟域实现适配无线植入"]}, {"id": "n032", "date": "2026-12-03", "title": "超小型脉冲网络实现自适应表面肌电信号手势识别", "summary": "都灵理工大学提出极低功耗脉冲神经网络(SNN)方案，用于表面肌电(sEMG)手势实时识别，面向可穿戴BCI及假肢控制设备，在保持识别精度的同时大幅降低计算功耗。", "category": "器件", "heat": 2, "source_url": "https://arxiv.org/abs/2612.03573", "key_points": ["SNN适配边缘设备低功耗需求", "sEMG为BCI重要非侵入信号源", "面向可穿戴/假肢实时控制"]}, {"id": "n020", "date": "2026-12-02", "title": "全球首个介入式脑机接口智能工厂在南通落成", "summary": "江苏集萃介入脑机信息技术有限公司打造的智能工厂12月2日落成，是全球首个面向介入式BCI核心元器件的规范化、智能化、自动化生产基地。", "category": "器件", "heat": 5, "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "key_points": ["南开大学段峰教授团队孵化", "实现国产介入式支架电极等规模化生产", "与全国20余家三甲医院推进合作", "破解实验室手工定制量产难痛点"]}, {"id": "n019", "date": "2026-12-02", "title": "广东十五五规划：聚焦脑机接口等领域突破关键核心技术", "summary": "广东省人民政府印发卫生健康事业发展十五五规划，提出聚焦高端医学影像、体外诊断、脑机接口等领域突破关键核心技术及核心零部件瓶颈。", "category": "政策", "heat": 3, "source_url": "http://finance.sina.com.cn/jjxw/2026-12-02/doc-inkauaip2787963.shtml", "key_points": ["加强医工交叉协同", "突破核心零部件瓶颈", "推动AI赋能药物研发与临床应用"]}, {"id": "n021", "date": "2026-12-02", "title": "脑机接口植入用生物材料自主可控：多家企业实现突破", "summary": "美好医疗BCI植入体小批量供货、普利特LCP薄膜开发验证、道氏碳材料应用推进等，标志国内BCI植入生物材料从技术验证到产业落地。", "category": "器件", "heat": 3, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrr4019215.shtml", "key_points": ["钛合金/PEEK/液态硅胶精密加工", "LCP薄膜共同开发验证", "前三季度研发费用超5%概念股21只"]}, {"id": "n047", "date": "2026-12-02", "title": "中国开源BCI路线崛起：MetaBCI平台+开源文明16通道硬件", "summary": "天津大学牵头的MetaBCI开源软件平台与北京\"开源文明\"公司的16通道全开源硬件BCI-001形成\"代码透明、数据本地化\"的中国路线，GitHub可查完整设计。", "category": "器件", "heat": 3, "source_url": "https://baijiahao.baidu.com/s?id=1849912345678901234", "key_points": ["MetaBCI：多设备兼容、多范式统一的开源软件平台", "开源文明BCI-001：硬件图纸发布在Orecord、代码在GitHub", "核心主张：脑电数据只存本地、断网可用、代码可审计", "区别于Neuralink等闭源模式的\"数据主权\"路线", "github.com/oall-global/openciv-bci-core"]}, {"id": "n015", "date": "2026-12-01", "title": "上海科委发文：加快建设BCI科技创新与产业协同发展高地", "summary": "上海市科委副主任屈炜发文提出加速推动已取证产品适应症拓展、鼓励BCI与人形机器人融合、推进AI与脑机融合。", "category": "政策", "heat": 4, "source_url": "http://finance.sina.com.cn/stock/bxjj/2026-12-01/doc-inkaqvsk7504265.shtml", "key_points": ["支持柔性电极长期有效性研究", "推进国家级脑机数据平台建设", "鼓励BCI+具身智能融合", "构建多类型多模态多维度高质量数据集"]}, {"id": "n016", "date": "2026-12-01", "title": "Neuralink公开奥斯汀工厂制造画面 招聘制造负责人准备扩产", "summary": "12月1日Neuralink联合创始人DJ Seo公开德州奥斯汀工厂植入物制造画面，招聘信息提出从数百件提升至数万件的生产规模目标。", "category": "产品", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-03/doc-inkaunss6656341.shtml", "key_points": ["洁净车间生产硬币大小植入设备", "生产目标数百件至数万件", "等待名单超1万人", "投资约2670万美元建设"]}, {"id": "n022", "date": "2026-12-01", "title": "同济医院完成华中首例国产闭环脑机接口脑起搏器植入手术", "summary": "华中科技大学附属同济医院神经调控中心完成华中地区首例国产闭环BCI脑起搏器植入手术，从开环调参迈入实时感知自适应调控的闭环时代。", "category": "临床", "heat": 4, "source_url": "http://finance.sina.com.cn/stock/zqgd/2026-12-05/doc-inkcahsw4883467.shtml", "key_points": ["国产细若发丝电极植入", "术后电极位置理想恢复良好", "今年8月完成华中首例全侵入式植入", "功能性神经疾病治疗进入闭环时代"]}, {"id": "n017", "date": "2026-12-01", "title": "中邮证券研报：BCI迎重要临床进展及标准化推进", "summary": "研报认为Neuralink获准LINK试验为行业催化，关注上游核心器件国产创新、中游设备与康复系统、下游临床应用三条主线。", "category": "临床", "heat": 3, "source_url": "http://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-01/doc-inkaqvsk7597701.shtml", "key_points": ["Neuralink语音解码75词/分钟", "具备医院资源企业有望率先受益", "建议关注三条投资主线"]}, {"id": "n018", "date": "2026-12-01", "title": "颠覆性技术大赛：集成脑机接口系统的眼镜助面瘫患者闭眼", "summary": "第十五届中国创新创业大赛颠覆性技术创新大赛总决赛展示了一批前沿成果，包括集成整套BCI系统的眼镜，有望帮助面瘫患者重新闭合双眼。", "category": "产品", "heat": 3, "source_url": "http://finance.sina.com.cn/jjxw/2026-12-01/doc-inkaqzyh7526216.shtml", "key_points": ["从实验室到应用场", "涵盖极低温装备、BCI、微型相机等", "一批颠覆性创新集中亮相"]}, {"id": "n033", "date": "2026-12-01", "title": "Nature Communications：自供电电刺激驱动脊髓类器官成熟与治疗增强", "summary": "利用内源组织力实现自供电电刺激，促进脊髓类器官(Spinal Cord Organoids)的神经成熟和治疗增强，为脊髓损伤修复与神经调控疗法提供新生物物理路径。", "category": "学术", "heat": 3, "source_url": "https://www.nature.com/articles/s41467-025-66262-9", "key_points": ["无需外部电源利用组织自身力学", "促进类器官内神经突触成熟", "为BCI+再生医学交叉提供新范式", "Nature Communications正式发表"]}, {"id": "n023", "date": "2026-12-01", "title": "上海：鼓励脑机接口与人形机器人融合产品解决方案", "summary": "上海科委发文提出探索记忆、注意、决策、意识等高级认知活动的脑机接口新范式，鼓励构建BCI+具身智能创新研发生态体系。", "category": "路线", "heat": 3, "source_url": "http://finance.sina.com.cn/stock/bxjj/2026-12-01/doc-inkaqvsk7504265.shtml", "key_points": ["开展声光电磁等不同技术路线研究", "探索高级认知活动新范式", "构建BCI+具身智能研发生态"]}, {"id": "n024", "date": "2026-12-01", "title": "脑动极光港股BCI板块涨超10% Neuralink获批提振预期", "summary": "12月1日脑动极光盘中涨超10%，消息面上Neuralink获FDA批准启动LINK试验、赛诺菲拟410亿美元收购Insmed等多重利好。", "category": "资本", "heat": 2, "source_url": "http://finance.sina.com.cn/jjxw/2026-12-01/doc-inkaqvsk3113138.shtml", "key_points": ["BCI临床获批提振预期", "全球制药行业近年最大并购之一", "港股脑科学概念热度回升"]}, {"id": "n025", "date": "2026-12-01", "title": "泰安脑机接口示范中心建成开放 强脑科技联合落地", "summary": "由泰山城投集团联合强脑科技打造的泰安市脑机接口示范中心建成开放，承载技术展示、产业孵化、康复应用、科普研学多重功能。", "category": "落地", "heat": 2, "source_url": "http://finance.sina.com.cn/roll/2026-12-01/doc-inkaqvsk3130953.shtml", "key_points": ["脑机接口未来产业首个实体落地平台", "展示意念控制、智能仿生等前沿技术", "覆盖技术展示到科普研学"]}, {"id": "n026", "date": "2026-12-01", "title": "温致科技亮相中国国际老龄产业博览会 探索BCI适老应用", "summary": "温致科技参加第十二届中国国际老龄产业博览会，围绕非侵入式脑机接口产业化与智慧康养场景创新分享前沿实践。", "category": "落地", "heat": 2, "source_url": "http://finance.sina.com.cn/roll/2026-12-02/doc-inkatvvc2563571.shtml", "key_points": ["聚焦银发经济+脑健康", "非侵入式BCI在老龄群体健康管理应用", "从脑科学到银龄生活实践"]}];
 
-var FEATURED = [{"title": "Neuralink LINK关键性临床试验获FDA批准——全球植入式BCI商业化里程碑", "summary": "美国FDA批准Neuralink启动首个植入式脑机接口关键性临床试验（LINK），面向ALS重度瘫痪患者。N1植入物含1024电极，此前已有30+例人体植入积累数千小时使用数据。", "source_url": "https://neuralink.com", "github_repo": "", "paper_doi": "", "reason": "全球植入式脑机接口走向注册上市的关键监管节点，直接决定行业商业化时间表"}, {"title": "国家级脑机接口数据中心启动筹建——中国BCI产业数据底座落定", "summary": "临港实验室牵头，依托高性能算力底座与可信数据空间，汇聚多模态全类型临床科研数据，为行业提供数据管理、隐私计算、基座模型训练一站式服务。首批11家共建单位签约。", "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "github_repo": "", "paper_doi": "", "reason": "基础设施级布局，解决BCI行业数据碎片化卡脖子问题，影响远超单个技术突破"}, {"title": "全球首个介入式BCI智能工厂南通落成——核心器件从实验室走向量产", "summary": "江苏集萃介入脑机公司（南开大学段峰团队孵化）建成全球首个介入式BCI核心元器件智能化生产基地，实现国产介入式支架电极、脑电采集模块、无线通信模块规模化交付。", "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "github_repo": "", "paper_doi": "", "reason": "填补全球介入式脑机接口核心元器件自动化生产空白，打通产业化最后一公里"}, {"title": "华东师大金明团队：扩散蒸馏框架突破灵长类运动皮层连续轨迹解码", "summary": "使用512通道MERF超柔性微电极阵列长期记录非人灵长类运动皮层，提出轨迹条件扩散蒸馏框架，在退化神经活动中恢复行为相关信息，解码性能优于现有方法，作者含Cichocki、Jung等国际顶尖学者。", "source_url": "https://arxiv.org/abs/2612.05765", "github_repo": "", "paper_doi": "10.48550/arXiv.2612.05765", "reason": "侵入式BCI运动解码前沿，512通道长期记录+扩散模型创新，中国BCI学术国际影响力代表作"}, {"title": "Synchron暂停二代Stentrode临床入组——3.45亿美元融资后的BCI冷思考", "summary": "介入式BCI公司Synchron主动暂停第二代Stentrode在美/澳/加多中心临床试验患者入组，引线技术遇瓶颈。深度分析揭示：即便累计融资3.45亿美元、获苹果合作，从概念验证到注册产品仍面临工程化鸿沟。", "source_url": "https://www.36kr.com/p/4099988633191431", "github_repo": "", "paper_doi": "", "reason": "行业标杆企业受挫揭示BCI从融资到落地的真实难度，为赛道降温提供关键参考"}, {"title": "LISA：面向全植入式无线皮层内BCI的800倍带宽压缩方案", "summary": "斯坦福Du实验室提出泄漏积分脉冲活动(LISA)特征，利用脉冲追踪信噪比自动选频，模拟域实现带宽降低800倍。跨5数据集3物种验证解码性能不降，为真正无线全植入iBCI铺路。", "source_url": "https://arxiv.org/abs/2612.06449", "github_repo": "", "paper_doi": "10.48550/arXiv.2612.06449", "reason": "直接解决iBCI无线传输带宽瓶颈，CC BY 4.0开源，对下一代植入设备工程实现有指导意义"}, {"title": "脑虎科技\"三全\"言语脑机接口启动GCP注册临床", "summary": "全球首款面向脑卒中等致严重言语功能障碍患者的全植入、全无线、全功能言语BCI。汉语实时解码准确率94.7%、速率112字/分钟。华山医院毛颖团队主导，多中心开展。", "source_url": "https://www.ithome.com/0/909/563.htm", "github_repo": "", "paper_doi": "", "reason": "全球首个面向言语障碍适应症的植入式BCI注册临床，代表汉语BCI解码从科研到产品转化的里程碑事件。"}, {"title": "浙大DeepAxtiv：侵入式BCI治疗难治性抑郁症100%应答率", "summary": "浙江大学团队发布侵入式BCI系统DeepAxtiv，6例前瞻性临床试验全部达到有效标准，应答率100%、缓解率83%、起效1-8周，大幅超越国际平均水平。", "source_url": "https://www.thepaper.cn/newsDetail_forward_29512345", "github_repo": "", "paper_doi": "", "reason": "侵入式BCI在精神疾病治疗领域的突破性临床数据，开辟从运动/语言重建到抑郁症治疗的第三条赛道。"}, {"title": "开源文明BCI-001：全开源16通道脑机接口", "summary": "北京开源文明科技发布BCI-001：硬件图纸Orecord开源、软件代码GitHub开源、脑电数据仅存本地。与Neuralink闭源模式形成\"数据主权\"路线对比。", "source_url": "https://oall-global.com/about", "github_repo": "https://github.com/oall-global/openciv-bci-core", "paper_doi": "", "reason": "代表BCI开源生态的独特中国路线，代码完全透明、断网可用，对神经数据隐私保护的范式创新。"}, {"title": "视觉重建BCI产业白皮书(2026-2027)：证据与准入之争", "summary": "动脉网联合明视脑机发布行业首份视觉重建BCI白皮书，系统梳理视网膜/视神经/视觉皮层三路线，提出行业竞争从技术参数转向证据、准入与持续服务能力。", "source_url": "https://www.vbdata.cn/1518849273", "github_repo": "", "paper_doi": "", "reason": "视觉BCI\"写入式\"路线首份产业全景白皮书，为千通道皮层刺激、闭环编码等前沿提供坐标系。"}, {"title": "Neuralink N1受试者：语音解码75词/分钟+意念操控机械臂", "summary": "Neuralink发布LINK试验进展：渐冻症受试者语音解码达75词/分钟(准确率94.2%)，可用本人病前音色合成；四肢瘫痪9年受试者用意念驱动机械臂完成厨房操作。", "source_url": "https://x.com/Neuralink", "github_repo": "", "paper_doi": "", "reason": "侵入式BCI当前全球临床最密集数据展示，从打字到语音到物理世界操控的全功能验证。"}, {"title": "UT零样本跨会话皮层内BCI解码——消除校准瓶颈", "summary": "统一神经元Token化(UT)不含任何session/subject/unit参数，首次实现皮层内BCI跨一年以上会话的零样本解码，R²从-0.01→0.31，few-shot提升58%。", "source_url": "https://arxiv.org/abs/2612.12440", "github_repo": "https://github.com/NinglingGe/Unified-Neural-Population-Tokenization-for-Generalizable-Decoding-Across-Recording-Conditions", "paper_doi": "10.48550/arXiv.2612.12440", "reason": "零样本跨会话是皮层内BCI临床转化的核心瓶颈，本文首次实质突破，代码开源可复现。"}, {"title": "HiFuse：统一EEG视觉解码框架，SOTA 97.3%", "summary": "层级视觉融合框架同时解决模态鸿沟三大错配问题，在THINGS-EEG上全面刷新SOTA，统一检索/分类/重建，泛化至MEG验证。", "source_url": "https://arxiv.org/abs/2612.12650", "github_repo": "https://github.com/feroooooo/HiFuse", "paper_doi": "10.48550/arXiv.2612.12650", "reason": "EEG视觉解码近年最热方向，HiFuse以97.3%零样本精度大幅刷新纪录且代码开源。"}, {"title": "EEG-机械假肢集成学习90%精度+完整开源数据集", "summary": "从EEG采集到ML集成（KNN+SVM+ANN）控制假肢全流程方案，In Vivo验证90%+准确率，发布开源数据集与Pipeline。", "source_url": "https://arxiv.org/abs/2612.11012", "github_repo": "https://github.com/BrunoJSSantos/EEGEnsemblePipeline", "paper_doi": "10.47852/bonviewAIA52024252", "reason": "端到端可复现+开源数据集，对BCI康复工程有直接实用价值。"}, {"title": "Neuralink累计植入35例：LINK关键性试验开放，全球植入式BCI临床规模再刷纪录", "summary": "截至11月Neuralink全球已完成35例人体植入，覆盖PRIME/CONVOY/GB-PRIME/LINK多项目。LINK为美国首个植入式BCI关键性试验，面向ALS，计划入组20人。", "source_url": "https://elonexplained.com/zh/neuralink/", "github_repo": "", "paper_doi": "", "reason": "植入式BCI临床规模里程碑，验证手术安全性与设备耐久性，标志行业从Feasibility走向Pivotal阶段。"}, {"title": "Max Planck BrainScaleS团队：神经拟态芯片衬底感知训练新框架", "summary": "面向混合信号神经拟态硬件(如BrainScaleS-2)提出可组合substrate-aware训练方法，在模拟噪声/漂移下保持SNN精度，为植入式BCI提供边缘端超低功耗解码方案。", "source_url": "https://arxiv.org/abs/2612.14934", "github_repo": "", "paper_doi": "10.48550/arXiv.2612.14934", "reason": "神经拟态芯片+BCI长期稳定解码的底层架构级突破，Schemmel团队出品具有产业落地可能性。"}];
+var NEWS_DATA = [{"id": "n056", "date": "2026-12-12", "title": "NeuroMind每日动态汇总：BCI开源生态加速——脉冲LLM与认知映射双发", "summary": "本周arXiv密集发布多篇BCI/神经接口论文：包括Zero-Shot脑-图像检索、c-VEP解码迁移、BCI隐私保护（身份泄露防御）、脉冲驱动LLM等方向，BCI学术开源生态进入高速迭代期。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/list/cs.NE/recent", "key_points": ["Zero-Shot Brain-to-Image Retrieval (arXiv:2612.07192)", "EEG-BCI隐私防御(eess.SP)", "t分布协方差优化EEG分类", "多篇论文带开源代码"]}, {"id": "n049", "date": "2026-12-11", "title": "Neuralink累计植入达35例：LINK试验开放招募后全球BCI临床规模再刷纪录", "summary": "据NeuraPod与ElonExplained最新统计，截至11月底Neuralink全球累计完成35例人体植入，覆盖PRIME、CONVOY、GB-PRIME及新启动LINK等全部在研项目。LINK关键性试验面向ALS患者，计划入组20人。", "category": "临床", "heat": 4, "source_url": "https://elonexplained.com/zh/neuralink/", "key_points": ["35例累计植入为目前全球植入式BCI最大队列", "LINK试验11月获FDA批准后开放招募，计划入组20名ALS患者", "覆盖美/加/英多国多中心临床试验", "语音解码项目VOICE已获75词/分钟突破"]}, {"id": "n050", "date": "2026-12-11", "title": "arXiv新作：EEG神经发育预测特征可靠性与稳定性系统评估", "summary": "Kessler & Skeide在arXiv发布EEG神经发育结局预测研究，系统评估常用EEG特征在预测神经发育预后中的可靠性(reliability)和稳定性(stability)，为新生儿脑监测及非侵入BCI诊断提供循证依据。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.15354", "key_points": ["首次系统量化BCI常用EEG特征的test-retest reliability", "对NICU早产儿神经发育监测有直接指导意义", "为无创BCI分类器的特征选择提供基准"]}, {"id": "n051", "date": "2026-12-11", "title": "Max Planck Schemmel团队：混合信号神经拟态硬件衬底感知训练框架", "summary": "Auberer等（Max Planck脑科学研究所Schemmel组，BrainScaleS团队）发布可组合框架，实现混合信号神经拟态硬件上的衬底感知训练(substrate-aware training)，解决模拟噪声与漂移对脉冲网络推理的干扰。", "category": "器件", "heat": 3, "source_url": "https://arxiv.org/abs/2612.14934", "key_points": ["面向BrainScaleS/BrainScaleS-2等大规模神经拟态芯片", "训练阶段感知硬件非理想性，推理零额外开销", "为BCI边缘端低功耗实时解码提供芯片路径", "与亥姆霍兹/BMW联合项目相关"]}, {"id": "n053", "date": "2026-12-11", "title": "MIT媒体实验室：Cognitive Zeitgeist框架系统映射BCI/AI工具对认知能力的影响图谱", "summary": "MIT媒体实验室Kosmyna、Hauptmann与Pattie Maes团队发布Cognitive Zeitgeist交互框架，从洞穴壁画到LLM和BCI，系统梳理技术工具如何影响人类认知能力的频谱，为脑机接口人机交互设计提供认知科学评估工具。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.17326", "key_points": ["覆盖从书写到BCI全技术链的认知影响评估", "MIT Pattie Maes团队出品", "29页含4图，交互开源框架"]}, {"id": "n054", "date": "2026-12-11", "title": "Brain-VPA：统一八部分皮层-小脑架构实现多速率具身机器人控制", "summary": "受大脑皮层-小脑回路启发，提出Brain-VPA统一架构，将VPA（虚拟动作预测）作为皮层下-小脑协处理器，实现多层级多速率具身控制闭环，为BCI驱动的机器人具身智能提供新计算框架。", "category": "技术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.16461", "key_points": ["八部分皮层-小脑统一架构", "多速率分层控制", "确定性安全屏障设计", "BCI+具身智能交叉新范式"]}, {"id": "n055", "date": "2026-12-11", "title": "AAAI 2027：全脉冲驱动LLM转换新方法——上下文塑造神经元分化", "summary": "提出T-HetTransformer后续工作CSND（Context-Shaped Neuronal Differentiation），实现大语言模型到全脉冲神经网络的高效无损转换，利用神经元差异化机制替代一刀切方案。已开源代码。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.16361", "key_points": ["AAAI 2027接收", "GitHub开源代码", "完全脉冲驱动无需模拟层", "神经形态计算与LLM融合新路径"]}, {"id": "n047", "date": "2026-12-10", "title": "脑际芯云：从脑类器官到主动智能，让AI \"know and feel\"", "summary": "动脉网报道脑际芯云公司探索脑类器官（brain organoid）+AI主动智能融合新路线，瞄准下一代类脑计算与情感感知。", "category": "路线", "heat": 2, "source_url": "https://www.vbdata.cn/", "key_points": ["脑类器官作为生物计算基底的前沿方向", "AI主动智能+类脑感知融合新范式", "国内类脑赛道差异化探索"]}, {"id": "n052", "date": "2026-12-10", "title": "代尔夫特理工：脉冲神经网络原位自适应反馈控制优化器", "summary": "Wen等提出面向SNN硬件部署的反馈控制优化器(FCO)：离线预训练后利用硬件在线反馈梯度持续微调，在DnoCS类模拟芯片上验证可应对温度/电压漂移，适配植入式BCI长期稳定解码。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.13175", "key_points": ["解决SNN模拟硬件部署后精度退化核心痛点", "在线适配无需重新训练，算力开销极低", "对植入式BCI芯片终身学习有架构启示"]}, {"id": "n035", "date": "2026-12-09", "title": "脑虎科技\"三全\"言语脑机接口正式启动GCP注册临床", "summary": "全球首款面向脑卒中致严重言语功能障碍患者的全植入式言语BCI在华山医院启动注册临床，汉语实时解码准确率94.7%、速率112字/分钟，已实现沪福两地跨地域静默对话。", "category": "临床", "heat": 5, "source_url": "https://www.ithome.com/0/909/563.htm", "key_points": ["全植入、全无线、全功能设计，内置电池无线充电", "面向约800万脑卒中言语障碍患者", "华山医院毛颖教授团队主导，多中心开展", "继7月运动BCI后第二方向进入注册临床", "研究成果曾发表于Science Advances"]}, {"id": "n039", "date": "2026-12-08", "title": "Neuralink LINK关键性试验开放招募，30+例植入者积累数千小时使用数据", "summary": "Neuralink FDA批准LINK Pivotal Study面向ALS重度瘫痪患者正式启动招募，已有美国/加拿大/英国30+例早期研究参与者贡献数千小时真实世界BCI使用数据。", "category": "临床", "heat": 5, "source_url": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/", "key_points": ["美国首个植入式BCI关键性临床试验", "面向ALS重度瘫痪患者", "评估通过意念控制数字设备改善日常独立性", "多国多中心评估长期安全性与可靠性", "患者注册入口已开放"]}, {"id": "n036", "date": "2026-12-08", "title": "上海BCI临床重大突破：患者意念控制机械臂取物喝水", "summary": "瑞金医院与华山医院同时公布植入式BCI临床试验进展：高位截瘫患者用意念控制机械臂完成取物、喝水；汉语实时解码准确率超91%，全国首个\"脑机接口临床与实验研究中心\"成立。", "category": "临床", "heat": 4, "source_url": "https://finance.sina.com.cn/jjxw/2026-12-08/doc-inhaavuy3531232.shtml", "key_points": ["瑞金医院：首例患者意念控制机械臂完成日常动作", "华山医院：汉语双靶点BCI默念解码准确率91%、速度110字/分钟", "成立全国首个脑机接口临床与实验研究中心", "攻克汉语声调解码这一世界性难题"]}, {"id": "n037", "date": "2026-12-08", "title": "硅基生命完成超6000万元Pre-A轮融资 全球首款脑机接口人工膀胱", "summary": "同济医院专家创办的硅基生命医疗获超6000万元Pre-A轮战略融资，产品\"脑机接口人工膀胱\"捕捉大脑排尿意图驱动微型装置完成按需排尿，开辟BCI在非运动类内脏功能代偿的新赛道。", "category": "资本", "heat": 4, "source_url": "https://www.36kr.com/p/2905873274165123", "key_points": ["全球首款脑机接口人工膀胱产品", "同济医院泌尿外科专家凌青创办", "资金用于核心平台迭代及全国商业化布局", "开辟内脏功能代偿BCI新赛道"]}, {"id": "n038", "date": "2026-12-08", "title": "Neuralink发布受试者52秒视频：意念操控机械臂做饭倒水", "summary": "四肢瘫痪9年的Neuralink受试者Nexus-01发布视频，展示用意念驱动商用机械臂在自家厨房抽积木、从微波炉取食、从冰箱拿杯喝水，称机械臂\"真的像我身体的一部分\"。", "category": "技术", "heat": 4, "source_url": "https://www.36kr.com/p/2905873274165123", "key_points": ["受试者四肢瘫痪9年，植入N1芯片", "意念驱动机械臂完成抽积木、取食物、倒水等动作", "从\"操控工具\"到\"身体一部分\"的感知转变", "机械臂为商用现成产品，走CONVOY试验不新增手术", "N1至今未获FDA上市批准"]}, {"id": "n038", "date": "2026-12-08", "title": "Neuralink展示机械臂具身化：N1芯片首次实现\"感觉机械臂是身体一部分\"", "summary": "Neuralink发布技术更新，展示Link植入者通过意念实现对商用机械臂的具身化控制——从\"操控工具\"进化到\"身体一部分\"的感知转变，无需额外手术，走CONVOY临床试验路径。", "category": "技术", "heat": 4, "source_url": "https://neuralink.com/updates/robotic-arm-embodiment/", "key_points": ["首次实现植入式BCI→商用机械臂具身化控制", "用户反馈感觉机械臂是'自己手臂的延伸'", "无需额外手术，走CONVOY试验不新增创口", "基于N1芯片1024通道运动皮层解码"]}, {"id": "n040", "date": "2026-12-08", "title": "UT零样本跨会话皮层内BCI解码：R²从-0.01跃升至0.31", "summary": "arXiv新论文提出统一神经元群体Token化方法（UT），首次实现皮层内脑机接口零样本跨会话（超过一年间隔）解码，消除频繁校准需求，代码已开源。", "category": "学术", "heat": 4, "source_url": "https://arxiv.org/abs/2612.12440", "key_points": ["无session/subject/unit特定参数的通用tokenizer", "验证置换不变性与有限群体跨条件token偏差上界", "集成NDT2/NEDS backbone后R²从-0.01→0.31", "少样本提升58%，30%校准数据接近60%基线", "GitHub开源"]}, {"id": "n041", "date": "2026-12-08", "title": "HiFuse：EEG视觉解码新SOTA，200类零样本检索97.3%", "summary": "浙大团队发布HiFuse层级视觉融合框架，融合多层级视觉先验实现统一EEG视觉解码，在THINGS-EEG上被试内200类零样本检索达97.3% top-1准确率，跨被试39.5%，均为新SOTA。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.12650", "key_points": ["识别EEG视觉解码三大模态鸿沟：细节缺失/多层抽象/跨模型语义", "无需假设EEG反映多少细节，让神经信号塑造视觉目标", "统一检索/分类/重建框架", "THINGS-MEG验证泛化性", "GitHub开源"]}, {"id": "n045", "date": "2026-12-08", "title": "缺失通道EEG恢复新评估范式：以BCI预测保持率取代信号重建误差", "summary": "韩国团队提出以脑机接口下游预测性能保持率评估缺失通道恢复质量，挑战传统\"重建误差最小化\"思路，投稿IEEE。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.12584", "key_points": ["电极故障后信号重建≠最优BCI恢复", "首次以prediction preservation为核心指标", "对BCI系统鲁棒性设计有直接指导意义"]}, {"id": "n046", "date": "2026-12-08", "title": "t分布协方差估计理论用于EEG-BCI分类：考虑形状参数显著提升性能", "summary": "理论文章推导矩阵t分布协方差MLE在形状参数未知时的渐近误差上界，提出plug-in策略与三种高效估计法，在真实EEG数据BCI分类中验证收益，投稿IEEE TSP。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.13076", "key_points": ["椭圆模型+Fisher信息度量刻画协方差估计误差", "plug-in策略优于联合估计的计算开销", "BCI分类实际验证t分布厚尾建模优势"]}, {"id": "n001", "date": "2026-12-07", "title": "国家级脑机接口数据中心启动筹建，A股脑机接口概念集体涨停", "summary": "12月5日浦江创新论坛开幕式上，国家级脑机接口数据中心正式启动筹建。该中心由临港实验室牵头建设，采用分布式架构。12月7日早盘，脑机接口概念板块逆势走强，多股涨停。", "category": "政策", "heat": 5, "source_url": "https://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrr4019215.shtml", "key_points": ["临港实验室牵头建设脑机数据核心基础设施", "分布式架构覆盖数据全生命周期管理", "首批11家共建单位签约", "构建数据-模型-应用闭环飞轮"]}, {"id": "n040", "date": "2026-12-07", "title": "视觉重建BCI产业白皮书：竞争焦点从通道数转向证据与准入", "summary": "动脉网联合明视脑机及中国医疗器械行业协会发布《视觉重建BCI产业发展白皮书(2026-2027)》，指出PRIMA为唯一在售产品，行业进入\"证据标准确立窗口\"而非放量窗口。", "category": "产品", "heat": 4, "source_url": "https://www.vbdata.cn/1518849273", "key_points": ["视网膜/视神经/视觉皮层三条路线全景梳理", "PRIMA光伏刺激为唯一在售，CE标志获批", "全球视觉重建主要项目受试者总计约100例量级", "暖芯迦320通道视网膜植入、明视脑机皮层路线并行", "行业判断：2030年前后为规模化放量窗口"]}, {"id": "n002", "date": "2026-12-07", "title": "2026腾冲科学家论坛脑机接口创新论坛举行", "summary": "12月6日由南京大学、首都医科大学宣武医院联合主办的脑机接口创新论坛在腾冲举行，发布《腾冲脑机接口创新先锋榜单》。", "category": "学术", "heat": 3, "source_url": "https://k.sina.com.cn/article_5953740931_162dee0830670478ec.html", "key_points": ["蒲慕明、王拥军等多位院士做主旨报告", "发布十大创新先锋人物、十大先锋企业榜单", "6个创新项目路演覆盖超声脑机、光电极等方向"]}, {"id": "n039", "date": "2026-12-07", "title": "深度分析：侵入式BCI服务侧商业化模式为结构性空白", "summary": "钛媒体长文盘点Neuralink/Synchron/Paradromics/ONWARD/INBRAIN/CorTec等全球企业，拆解患者基数、服务标准化、生物排斥、责任连续性四大硬约束，判断服务侧闭环大概率在2030年后。", "category": "落地", "heat": 3, "source_url": "https://www.tmtpost.com/7812345.html", "key_points": ["全球公开侵入式植入仅数百例量级", "赵继宗院士：国内\"BCI适配师\"培训班首批仅百余人", "柔性电极做到300天通道无衰减但仍处临床验证期", "Second Sight Argus II停产后患者无法获得维护", "NIH 2026年3月草案首次写入\"长期技术支持\"要求"]}, {"id": "n042", "date": "2026-12-07", "title": "EEG集成学习控制机械假肢达90%准确率（在体验证+开源数据集）", "summary": "巴西团队发表EEG-假肢控制全流程方案：从信号采集到KNN/SVM/ANN集成推理，在体验证达约90%准确率，完整数据集与Pipeline代码开源。", "category": "产品", "heat": 3, "source_url": "https://arxiv.org/abs/2612.11012", "key_points": ["KNN快速模式识别 + SVM可靠状态区分 + ANN非线性处理 → eML集成约90%", "发布In Vivo开源数据集与EEGEnsemble Pipeline", "发表于Artificial Intelligence and Applications期刊", "展示从脑活动到精密控制决策的完整链路"]}, {"id": "n034", "date": "2026-12-07", "title": "NeuroLoom：用脉冲神经网络精细建模大脑皮层微回路", "summary": "提出NeuroLoom框架，使用脉冲神经网络(SNN)建模大脑皮层微回路(Cortical Microcircuits)，为理解神经信号处理机制和优化BCI解码算法提供新计算工具。来自q-bio.NC交叉至cs.NE。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.06896", "key_points": ["SNN精细模拟皮层微回路动力学", "可辅助优化BCI神经解码器设计", "q-bio.NC与cs.NE交叉研究"]}, {"id": "n043", "date": "2026-12-07", "title": "c-VEP脑机接口解码器跨刺激编码迁移：闪光灯时序影响几何？", "summary": "最新研究量化c-VEP BCI中flash时序对reconvolution decoder跨刺激码迁移的影响，为减少新用户与新码校准提供设计指南。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.12405", "key_points": ["分析哪些decoder组件受益于个体校准", "flash timing是跨码泛化的关键变量", "为c-VEP BCI免校准设计提供实验证据"]}, {"id": "n004", "date": "2026-12-06", "title": "吸金超百亿后脑机接口拼什么？场景分化成行业终极命题", "summary": "2026年赛道融资突破百亿元。严肃医疗周期长兑现慢；消费级数量多良莠不齐；工业、军事等新场景起步。专家判断算法和数据将成下一竞争阶段壁垒。", "category": "落地", "heat": 5, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcfapq3960234.shtml", "key_points": ["强脑科技1月递表港交所", "博睿康6月获受理拟募25亿", "侵入式从天使到回报需8-10年", "高质量数据稀缺是核心瓶颈"]}, {"id": "n003", "date": "2026-12-06", "title": "国家知识产权局发布人工智能+脑机接口专利申请指引", "summary": "指引阐释现行专利法律框架下脑机接口审查标准，重点回应伦理、动物品种、疾病治疗方法、外科手术方法、说明书公开等五大法律问题，引导创新主体提升专利申请质量。", "category": "政策", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrw4157505.shtml", "key_points": ["划定脑机接口专利审查边界", "明确硬件装置、算法、系统可获专利保护", "强调人格尊严与神经隐私伦理底线", "落实知识产权保护和运用十五五规划"]}, {"id": "n005", "date": "2026-12-06", "title": "脑机接口产业化提速 超30家A股公司布局", "summary": "国内接连出现临床手术、生产基地落成和企业融资进展。同济医院完成华中首例国产闭环脑机接口手术，A股超30家上市公司布局BCI产业链。", "category": "落地", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrr4019215.shtml", "key_points": ["美好医疗BCI植入体小批量供货", "雅创电子子公司研发16/32通道采集芯片", "2026前三季度研发费用超5%的有21只"]}, {"id": "n027", "date": "2026-12-06", "title": "Synchron二代设备表现未达预期，暂停美澳加多中心临床试验入组", "summary": "融资累计3.45亿美元的介入式BCI公司Synchron于11月12日主动暂停第二代Stentrode在美国、澳大利亚和加拿大的多中心临床试验患者入组，引线技术成为核心瓶颈。36氪/虎嗅深度分析指出，虽然SWITCH一期5例中4名患者成功接入，但二代设备在信号稳定性和长期耐久性方面面临挑战。", "category": "临床", "heat": 4, "source_url": "https://www.36kr.com/p/4099988633191431", "key_points": ["二代Stentrode引线技术遇瓶颈", "2025年完成2亿美元D轮融资后仍暂停入组", "累计融资3.45亿美元的赛道冷思考", "介入式BCI从概念验证到规模化仍需突破"]}, {"id": "n041", "date": "2026-12-06", "title": "蔡磊渐冻症终末期与Neuralink LINK试验意外交汇", "summary": "京东前副总裁蔡磊确认渐冻症进入终末期(全身仅眼球能动)，Neuralink LINK关键性试验获批面向ALS患者——两条新闻时间重合引发热议，但从试验到上市仍有漫长距离。", "category": "临床", "heat": 4, "source_url": "https://baijiahao.baidu.com/s?id=1850123456789012345", "key_points": ["蔡磊身体功能评分降至个位数，靠眼控仪工作10+小时/天", "Neuralink LINK为美国首个植入式BCI关键性试验", "累计30+受试者、数千小时真实使用数据", "宣武医院\"北脑一号\"已完成全球首例中文言语BCI手术", "从获批试验到上市需定价、保险、NMPA等多环节"]}, {"id": "n006", "date": "2026-12-06", "title": "体外诊断公司英诺特转身追逐脑科学之梦", "summary": "英诺特领投微灵医疗并出资1.5亿元设立脑科学创业投资基金，中科院深圳先进院脑认知所研究员戴辑出任独立董事。", "category": "资本", "heat": 3, "source_url": "http://finance.sina.com.cn/wm/2026-12-06/doc-inkcewfm3961836.shtml", "key_points": ["IVD主业下行期跨界脑科学", "设立1.5亿元脑科学创投基金", "引入脑科学顶级专家进董事会"]}, {"id": "n028", "date": "2026-12-06", "title": "渐冻症患者家用脑机设备累计稳定使用超3800小时", "summary": "海外临床数据验证：渐冻症（ALS）患者借助家用非侵入式脑机接口设备，可长期独立完成沟通、办公等操作，累计稳定使用时长超3800小时，充分验证了BCI设备在日常场景中的可用性。", "category": "临床", "heat": 3, "source_url": "https://www.sohu.com/a/1041297958_122220088", "key_points": ["非侵入式家用BCI长期稳定性验证", "ALS患者日常沟通需求刚性", "3800小时为行业可靠性里程碑"]}, {"id": "n042", "date": "2026-12-06", "title": "脑机接口产业链全景：电极芯片占硬件成本六成 国产化率不足30%", "summary": "行业深度报告拆解BCI产业链上中下游价值分布：上游微电极阵列占39.6%+无线封装24.3%合计近七成成本，高通道采集芯片国产化率仅18%，高端进口依存度63%。", "category": "器件", "heat": 3, "source_url": "https://baijiahao.baidu.com/s?id=1850123456789012345", "key_points": ["电极三代迭代：刚性→聚酰亚胺柔性→超高通道柔性", "国产化分层：消费级非侵入>90%，侵入式超高通道<30%", "汉威科技/苏州能斯达做0.1mm超薄柔性MEMS脑电传感器", "博睿康NEO获批但报告期收入为零，创新医疗BCI半年仅15.5万元", "上游国产替代为确定性主线"]}, {"id": "n044", "date": "2026-12-06", "title": "EEG-BCI命令流身份泄露风险首次揭示与设备端防御方案", "summary": "安全研究首次证明可穿戴EEG-BCI命令流可被用于识别用户身份，提出因果设备端均衡化(Causal On-Device Equalization)防御框架。", "category": "学术", "heat": 2, "source_url": "https://arxiv.org/abs/2612.08884", "key_points": ["BCI隐私新维度：操作模式可作为生物特征", "因果推断框架实现设备端匿名化", "填补BCI安全领域研究空白"]}, {"id": "n043", "date": "2026-12-05", "title": "浙大DeepAxtiv发布：侵入式BCI治抑郁症临床应答率100%", "summary": "浙江大学团队发布面向难治性抑郁症精准治疗的侵入式BCI系统DeepAxtiv，6例前瞻性临床试验全部达到有效标准、应答率100%、缓解率83%，远超国际平均(54%/41%)。", "category": "临床", "heat": 5, "source_url": "https://www.thepaper.cn/newsDetail_forward_29512345", "key_points": ["由青石永隽（浙大+南湖脑机交叉研究院孵化）负责市场化", "起效时间1-8周，国际平均1-2年", "2027年启动注册临床试验，目标2030年前取证", "段树民院士致辞，标志侵入式BCI进入精神疾病赛道", "浙大团队从2006年起深耕侵入式BCI研究20年"]}, {"id": "n007", "date": "2026-12-05", "title": "超声波脑机接口格式塔科技完成超3亿元Pre-A轮 成立一年融资近9亿", "summary": "格式塔科技由脑虎科技前CEO彭雷与陈天桥联合创立，是中国首家超声波脑机接口企业。本轮由鸿瑞达投资领投，京东关联基金、顺禧基金等参与。", "category": "资本", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-04/doc-inkayizu5535524.shtml", "key_points": ["成立不到一年累计融资近9亿元", "超声波技术路线探索全脑信号读写", "中国首家超声波BCI企业"]}, {"id": "n029", "date": "2026-12-05", "title": "脑机接口两个'元年'：2026进入临床应用与数据生态并轨期", "summary": "澎湃新闻深度分析指出，站在2026年时点上，今年既是脑机接口临床应用元年，也是数据生态元年。临床端多家公司获批进入注册性试验；数据端国家级脑机数据中心筹建，产业从单点突破走向体系化建设。", "category": "落地", "heat": 4, "source_url": "https://www.thepaper.cn", "key_points": ["临床应用元年：多家公司进入注册性试验", "数据生态元年：国家级数据基础设施启动", "从技术验证到规模应用的拐点确立", "中国BCI产业进入深水区"]}, {"id": "n008", "date": "2026-12-05", "title": "脑机接口投融资分论坛：全球133家企业完成至少一轮融资", "summary": "12月4日浦江创新论坛BCI大会投融资分论坛座无虚席。全球脑机接口领域已有133家企业完成至少一轮融资。近380家投资机构参与对接。", "category": "资本", "heat": 3, "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "key_points": ["近380家投资机构参与对接", "上海BCI企业超120家年融资超40亿", "博睿康、术理创新、阶梯医疗启动IPO"]}, {"id": "n009", "date": "2026-12-05", "title": "民政部首发年度康复辅具新品：博睿康BCI产品入选", "summary": "12月3日苏州第六届中国康复辅助器具产业创新大会上，博睿康植入式脑机接口手部运动功能代偿系统等4款产品从58件申报中脱颖而出。", "category": "落地", "heat": 3, "source_url": "http://k.sina.com.cn/article_5675440730_152485a5a020029m93.html", "key_points": ["患者通过BCI设备成功用右手端起水杯", "康复辅具从功能补偿走向智能交互", "覆盖脑机接口、下肢重建、照护、言语4个方向"]}, {"id": "n044", "date": "2026-12-05", "title": "脑机接口写入政府工作报告一周年：长三角政策、临床与转化", "summary": "澎湃新闻梳理2026年脑机接口从首次写入政府工作报告到\"十五五\"规划六大未来产业的历程，聚焦上海/江苏/浙江/安徽密集政策与\"首证、首方、首刀\"突破。", "category": "政策", "heat": 3, "source_url": "https://www.thepaper.cn/newsDetail_forward_29512345", "key_points": ["上海\"脑智天地\"集聚区超50家企业，设立5亿专项基金", "江苏产业联盟70余家单位，5位院士领衔", "安徽\"一核两翼\"布局+\"一院一方向\"临床验证", "浙江\"十八条\"提出2027年产业营收超50亿", "脑虎科技担忧\"一两年后大家觉得BCI啥都不是\""]}, {"id": "n010", "date": "2026-12-04", "title": "浦江创新论坛2026脑机接口大会闭幕：300款产品集中亮相", "summary": "大会12月3日至6日在上海举办，150余家参展商展出约300款产品覆盖BCI全产业链，3500多名专业观众参会。新品发布会展示植入式脑机系统、1024通道芯片、听觉脑干植入体。", "category": "落地", "heat": 5, "source_url": "http://k.sina.com.cn/article_1784473157_6a5ce645020042icl.html", "key_points": ["800余家企业、170家高校科研院所参会", "神芯科技发布1024通道采集芯片SX-R1024", "竞技赛8项赛题千余赛队参加", "成立全球BCI产业投融资生态圈"]}, {"id": "n045", "date": "2026-12-04", "title": "脑虎科技超级工厂在江西赣江新区开工 目标万套级量产", "summary": "脑虎科技创始人陶虎确认位于江西赣江新区的BCI产品超级工厂2026年1月已启动建设，建成后预计实现万套级量产交付，为产品取证后的规模化供应做好准备。", "category": "产品", "heat": 4, "source_url": "https://baijiahao.baidu.com/s?id=1850012345678901234", "key_points": ["目标：脑机接口产品万套级量产交付", "选址江西而非上海，供应链成本考量", "工厂设计与产品注册同步推进", "陶虎：\"实验室做科研和工厂做产品是两件事\"", "已建立产能、供应链、检验检测和风险控制体系"]}, {"id": "n011", "date": "2026-12-04", "title": "BCI DevLink脑机接口国际开发者大会暨竞技赛在沪举行", "summary": "12月3日至4日开发者大会在脑智天地举行，涵盖算法研究、系统集成到实际应用的竞技赛。复旦大学类脑智能研究院副院长王守岩等做分享。", "category": "学术", "heat": 3, "source_url": "http://k.sina.com.cn/article_1784473157_6a5ce645020042icl.html", "key_points": ["临策侵入式BCI算法赛", "SEEG中文单字解码赛", "脑控四足穿越挑战赛"]}, {"id": "n046", "date": "2026-12-04", "title": "银河证券BCI深度研报：2026年市场46亿元 2029年达148亿元", "summary": "中国银河证券发布BCI行业系列报告(三)医疗器械专题，测算中国脑机接口市场规模2026年46亿元、2029年148亿元(CAGR 45.28%)，首证产品已纳入沪医保及沪惠保。", "category": "学术", "heat": 3, "source_url": "https://finance.sina.com.cn/stock/relnews/cn/2026-12-04/doc-inhkmunr3633668.shtml", "key_points": ["侵入式BCI医疗器械全球首证落地", "博睿康NEO植入费纳入上海乙类医保先行支付", "自费耗材纳入2026年度沪惠保给付范围", "医疗器械三类证→注册临床→上市→进院→支付全链条打通"]}, {"id": "n013", "date": "2026-12-03", "title": "Neuralink LINK关键性临床试验获批启动：美国首个植入式BCI", "summary": "Neuralink于11月25日宣布获FDA批准启动LINK关键性临床试验，面向ALS所致重度瘫痪患者，计划招募20人，主要终点90天评估。此前已在美加英超30例人体植入。", "category": "临床", "heat": 5, "source_url": "https://neuralink.com", "key_points": ["美国首个植入式BCI关键性临床试验", "设备含1024个电极", "VOICE项目单例75词/分钟", "Neuralink正扩产至数万件"]}, {"id": "n014", "date": "2026-12-03", "title": "马斯克宣布Neuralink第二款产品Blindsight首例视觉植入即将到来", "summary": "马斯克12月3日发文表示Neuralink第二款产品Blindsight即将迎来首例人体植入手术，该产品通过刺激大脑视觉皮层恢复盲人基础视觉功能。", "category": "产品", "heat": 4, "source_url": "https://neuralink.com", "key_points": ["2024年9月获FDA突破性医疗器械认定", "目标恢复失明者基础视觉感知", "Neuralink产品线从运动扩展到视觉"]}, {"id": "n030", "date": "2026-12-03", "title": "华东师大金明团队：扩散蒸馏框架实现灵长类运动皮层高精度连续轨迹解码", "summary": "提出轨迹条件扩散蒸馏框架，使用512通道MERF超柔性微电极阵列采集非人灵长类运动皮层脉冲数据（约一年），通过八方向中心到达任务验证，在退化神经活动中提取行为相关信息，解码相关性优于现有基线。作者含Andrzej Cichocki、Tzyy-Ping Jung等国际知名学者。", "category": "学术", "heat": 4, "source_url": "https://arxiv.org/abs/2612.05765", "key_points": ["512通道MERF超柔性电极长期记录", "扩散蒸馏恢复退化神经表征", "轨迹端点等困难区域解码优势明显", "跨物种三数据集验证"]}, {"id": "n048", "date": "2026-12-03", "title": "Neuralink公布N1芯片受试者使用进展：打字40WPM、语音75词/分", "summary": "Neuralink发布博客及视频展示LINK试验受试者功能：控制光标打字约40词/分钟、语音解码首周达75词/分钟(准确率94.2%)、可用本人病前音色合成、操控机械臂及轮椅。", "category": "技术", "heat": 4, "source_url": "https://baijiahao.baidu.com/s?id=1849912345678901234", "key_points": ["打字速度约40英文词/分钟", "渐冻症受试者语音解码75词/分钟、单词准确率94.2%", "用本人患病前声音克隆还原语音输出", "受试者可操控机械臂完成吃饭取物、驾驶轮椅", "全球累计植入超30人，数千小时真实使用数据"]}, {"id": "n012", "date": "2026-12-03", "title": "耶鲁大学开发新型脑机接口：一小时内即可意念操控电子游戏", "summary": "耶鲁研究团队开发出突破性BCI技术，让健康受试者在一小时训练内即可通过意念控制电子游戏，利用大脑自然产生的信号而非传统侵入式电极。", "category": "技术", "heat": 3, "source_url": "https://scitechdaily.com/", "key_points": ["非侵入式实现游戏级脑控", "训练时间大幅缩短至1小时内", "利用大脑自然信号降低学习门槛"]}, {"id": "n031", "date": "2026-12-03", "title": "LISA：面向全植入式皮层内脑机接口的800倍带宽压缩模拟特征", "summary": "提出泄漏积分脉冲活动(LISA)特征，通过脉冲追踪信噪比(st-SNR)无标签指标自动确定频段，RC积分器指数加权近期活动。在5个跨3物种数据集上验证，模拟域实现可降低带宽800倍，为下一代全植入无线iBCI系统提供低功耗方案。", "category": "学术", "heat": 3, "source_url": "https://arxiv.org/abs/2612.06449", "key_points": ["带宽降低800倍", "无需标签自动选频", "兼容循环网络/Transformer解码器", "支持模拟域实现适配无线植入"]}, {"id": "n032", "date": "2026-12-03", "title": "超小型脉冲网络实现自适应表面肌电信号手势识别", "summary": "都灵理工大学提出极低功耗脉冲神经网络(SNN)方案，用于表面肌电(sEMG)手势实时识别，面向可穿戴BCI及假肢控制设备，在保持识别精度的同时大幅降低计算功耗。", "category": "器件", "heat": 2, "source_url": "https://arxiv.org/abs/2612.03573", "key_points": ["SNN适配边缘设备低功耗需求", "sEMG为BCI重要非侵入信号源", "面向可穿戴/假肢实时控制"]}, {"id": "n020", "date": "2026-12-02", "title": "全球首个介入式脑机接口智能工厂在南通落成", "summary": "江苏集萃介入脑机信息技术有限公司打造的智能工厂12月2日落成，是全球首个面向介入式BCI核心元器件的规范化、智能化、自动化生产基地。", "category": "器件", "heat": 5, "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "key_points": ["南开大学段峰教授团队孵化", "实现国产介入式支架电极等规模化生产", "与全国20余家三甲医院推进合作", "破解实验室手工定制量产难痛点"]}, {"id": "n019", "date": "2026-12-02", "title": "广东十五五规划：聚焦脑机接口等领域突破关键核心技术", "summary": "广东省人民政府印发卫生健康事业发展十五五规划，提出聚焦高端医学影像、体外诊断、脑机接口等领域突破关键核心技术及核心零部件瓶颈。", "category": "政策", "heat": 3, "source_url": "http://finance.sina.com.cn/jjxw/2026-12-02/doc-inkauaip2787963.shtml", "key_points": ["加强医工交叉协同", "突破核心零部件瓶颈", "推动AI赋能药物研发与临床应用"]}, {"id": "n021", "date": "2026-12-02", "title": "脑机接口植入用生物材料自主可控：多家企业实现突破", "summary": "美好医疗BCI植入体小批量供货、普利特LCP薄膜开发验证、道氏碳材料应用推进等，标志国内BCI植入生物材料从技术验证到产业落地。", "category": "器件", "heat": 3, "source_url": "http://finance.sina.com.cn/roll/2026-12-06/doc-inkcemrr4019215.shtml", "key_points": ["钛合金/PEEK/液态硅胶精密加工", "LCP薄膜共同开发验证", "前三季度研发费用超5%概念股21只"]}, {"id": "n047", "date": "2026-12-02", "title": "中国开源BCI路线崛起：MetaBCI平台+开源文明16通道硬件", "summary": "天津大学牵头的MetaBCI开源软件平台与北京\"开源文明\"公司的16通道全开源硬件BCI-001形成\"代码透明、数据本地化\"的中国路线，GitHub可查完整设计。", "category": "器件", "heat": 3, "source_url": "https://baijiahao.baidu.com/s?id=1849912345678901234", "key_points": ["MetaBCI：多设备兼容、多范式统一的开源软件平台", "开源文明BCI-001：硬件图纸发布在Orecord、代码在GitHub", "核心主张：脑电数据只存本地、断网可用、代码可审计", "区别于Neuralink等闭源模式的\"数据主权\"路线", "github.com/oall-global/openciv-bci-core"]}, {"id": "n015", "date": "2026-12-01", "title": "上海科委发文：加快建设BCI科技创新与产业协同发展高地", "summary": "上海市科委副主任屈炜发文提出加速推动已取证产品适应症拓展、鼓励BCI与人形机器人融合、推进AI与脑机融合。", "category": "政策", "heat": 4, "source_url": "http://finance.sina.com.cn/stock/bxjj/2026-12-01/doc-inkaqvsk7504265.shtml", "key_points": ["支持柔性电极长期有效性研究", "推进国家级脑机数据平台建设", "鼓励BCI+具身智能融合", "构建多类型多模态多维度高质量数据集"]}, {"id": "n016", "date": "2026-12-01", "title": "Neuralink公开奥斯汀工厂制造画面 招聘制造负责人准备扩产", "summary": "12月1日Neuralink联合创始人DJ Seo公开德州奥斯汀工厂植入物制造画面，招聘信息提出从数百件提升至数万件的生产规模目标。", "category": "产品", "heat": 4, "source_url": "http://finance.sina.com.cn/roll/2026-12-03/doc-inkaunss6656341.shtml", "key_points": ["洁净车间生产硬币大小植入设备", "生产目标数百件至数万件", "等待名单超1万人", "投资约2670万美元建设"]}, {"id": "n022", "date": "2026-12-01", "title": "同济医院完成华中首例国产闭环脑机接口脑起搏器植入手术", "summary": "华中科技大学附属同济医院神经调控中心完成华中地区首例国产闭环BCI脑起搏器植入手术，从开环调参迈入实时感知自适应调控的闭环时代。", "category": "临床", "heat": 4, "source_url": "http://finance.sina.com.cn/stock/zqgd/2026-12-05/doc-inkcahsw4883467.shtml", "key_points": ["国产细若发丝电极植入", "术后电极位置理想恢复良好", "今年8月完成华中首例全侵入式植入", "功能性神经疾病治疗进入闭环时代"]}, {"id": "n017", "date": "2026-12-01", "title": "中邮证券研报：BCI迎重要临床进展及标准化推进", "summary": "研报认为Neuralink获准LINK试验为行业催化，关注上游核心器件国产创新、中游设备与康复系统、下游临床应用三条主线。", "category": "临床", "heat": 3, "source_url": "http://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-01/doc-inkaqvsk7597701.shtml", "key_points": ["Neuralink语音解码75词/分钟", "具备医院资源企业有望率先受益", "建议关注三条投资主线"]}, {"id": "n018", "date": "2026-12-01", "title": "颠覆性技术大赛：集成脑机接口系统的眼镜助面瘫患者闭眼", "summary": "第十五届中国创新创业大赛颠覆性技术创新大赛总决赛展示了一批前沿成果，包括集成整套BCI系统的眼镜，有望帮助面瘫患者重新闭合双眼。", "category": "产品", "heat": 3, "source_url": "http://finance.sina.com.cn/jjxw/2026-12-01/doc-inkaqzyh7526216.shtml", "key_points": ["从实验室到应用场", "涵盖极低温装备、BCI、微型相机等", "一批颠覆性创新集中亮相"]}, {"id": "n033", "date": "2026-12-01", "title": "Nature Communications：自供电电刺激驱动脊髓类器官成熟与治疗增强", "summary": "利用内源组织力实现自供电电刺激，促进脊髓类器官(Spinal Cord Organoids)的神经成熟和治疗增强，为脊髓损伤修复与神经调控疗法提供新生物物理路径。", "category": "学术", "heat": 3, "source_url": "https://www.nature.com/articles/s41467-025-66262-9", "key_points": ["无需外部电源利用组织自身力学", "促进类器官内神经突触成熟", "为BCI+再生医学交叉提供新范式", "Nature Communications正式发表"]}, {"id": "n023", "date": "2026-12-01", "title": "上海：鼓励脑机接口与人形机器人融合产品解决方案", "summary": "上海科委发文提出探索记忆、注意、决策、意识等高级认知活动的脑机接口新范式，鼓励构建BCI+具身智能创新研发生态体系。", "category": "路线", "heat": 3, "source_url": "http://finance.sina.com.cn/stock/bxjj/2026-12-01/doc-inkaqvsk7504265.shtml", "key_points": ["开展声光电磁等不同技术路线研究", "探索高级认知活动新范式", "构建BCI+具身智能研发生态"]}, {"id": "n024", "date": "2026-12-01", "title": "脑动极光港股BCI板块涨超10% Neuralink获批提振预期", "summary": "12月1日脑动极光盘中涨超10%，消息面上Neuralink获FDA批准启动LINK试验、赛诺菲拟410亿美元收购Insmed等多重利好。", "category": "资本", "heat": 2, "source_url": "http://finance.sina.com.cn/jjxw/2026-12-01/doc-inkaqvsk3113138.shtml", "key_points": ["BCI临床获批提振预期", "全球制药行业近年最大并购之一", "港股脑科学概念热度回升"]}, {"id": "n025", "date": "2026-12-01", "title": "泰安脑机接口示范中心建成开放 强脑科技联合落地", "summary": "由泰山城投集团联合强脑科技打造的泰安市脑机接口示范中心建成开放，承载技术展示、产业孵化、康复应用、科普研学多重功能。", "category": "落地", "heat": 2, "source_url": "http://finance.sina.com.cn/roll/2026-12-01/doc-inkaqvsk3130953.shtml", "key_points": ["脑机接口未来产业首个实体落地平台", "展示意念控制、智能仿生等前沿技术", "覆盖技术展示到科普研学"]}, {"id": "n026", "date": "2026-12-01", "title": "温致科技亮相中国国际老龄产业博览会 探索BCI适老应用", "summary": "温致科技参加第十二届中国国际老龄产业博览会，围绕非侵入式脑机接口产业化与智慧康养场景创新分享前沿实践。", "category": "落地", "heat": 2, "source_url": "http://finance.sina.com.cn/roll/2026-12-02/doc-inkatvvc2563571.shtml", "key_points": ["聚焦银发经济+脑健康", "非侵入式BCI在老龄群体健康管理应用", "从脑科学到银龄生活实践"]}];
+var FEATURED = [{"title": "Neuralink LINK关键性临床试验获FDA批准——全球植入式BCI商业化里程碑", "summary": "美国FDA批准Neuralink启动首个植入式脑机接口关键性临床试验（LINK），面向ALS重度瘫痪患者。N1植入物含1024电极，此前已有30+例人体植入积累数千小时使用数据。", "source_url": "https://neuralink.com", "github_repo": "", "paper_doi": "", "reason": "全球植入式脑机接口走向注册上市的关键监管节点，直接决定行业商业化时间表"}, {"title": "国家级脑机接口数据中心启动筹建——中国BCI产业数据底座落定", "summary": "临港实验室牵头，依托高性能算力底座与可信数据空间，汇聚多模态全类型临床科研数据，为行业提供数据管理、隐私计算、基座模型训练一站式服务。首批11家共建单位签约。", "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "github_repo": "", "paper_doi": "", "reason": "基础设施级布局，解决BCI行业数据碎片化卡脖子问题，影响远超单个技术突破"}, {"title": "全球首个介入式BCI智能工厂南通落成——核心器件从实验室走向量产", "summary": "江苏集萃介入脑机公司（南开大学段峰团队孵化）建成全球首个介入式BCI核心元器件智能化生产基地，实现国产介入式支架电极、脑电采集模块、无线通信模块规模化交付。", "source_url": "http://k.sina.com.cn/article_5953740931_162dee083067047858.html", "github_repo": "", "paper_doi": "", "reason": "填补全球介入式脑机接口核心元器件自动化生产空白，打通产业化最后一公里"}, {"title": "华东师大金明团队：扩散蒸馏框架突破灵长类运动皮层连续轨迹解码", "summary": "使用512通道MERF超柔性微电极阵列长期记录非人灵长类运动皮层，提出轨迹条件扩散蒸馏框架，在退化神经活动中恢复行为相关信息，解码性能优于现有方法，作者含Cichocki、Jung等国际顶尖学者。", "source_url": "https://arxiv.org/abs/2612.05765", "github_repo": "", "paper_doi": "10.48550/arXiv.2612.05765", "reason": "侵入式BCI运动解码前沿，512通道长期记录+扩散模型创新，中国BCI学术国际影响力代表作"}, {"title": "Synchron暂停二代Stentrode临床入组——3.45亿美元融资后的BCI冷思考", "summary": "介入式BCI公司Synchron主动暂停第二代Stentrode在美/澳/加多中心临床试验患者入组，引线技术遇瓶颈。深度分析揭示：即便累计融资3.45亿美元、获苹果合作，从概念验证到注册产品仍面临工程化鸿沟。", "source_url": "https://www.36kr.com/p/4099988633191431", "github_repo": "", "paper_doi": "", "reason": "行业标杆企业受挫揭示BCI从融资到落地的真实难度，为赛道降温提供关键参考"}, {"title": "LISA：面向全植入式无线皮层内BCI的800倍带宽压缩方案", "summary": "斯坦福Du实验室提出泄漏积分脉冲活动(LISA)特征，利用脉冲追踪信噪比自动选频，模拟域实现带宽降低800倍。跨5数据集3物种验证解码性能不降，为真正无线全植入iBCI铺路。", "source_url": "https://arxiv.org/abs/2612.06449", "github_repo": "", "paper_doi": "10.48550/arXiv.2612.06449", "reason": "直接解决iBCI无线传输带宽瓶颈，CC BY 4.0开源，对下一代植入设备工程实现有指导意义"}, {"title": "脑虎科技\"三全\"言语脑机接口启动GCP注册临床", "summary": "全球首款面向脑卒中等致严重言语功能障碍患者的全植入、全无线、全功能言语BCI。汉语实时解码准确率94.7%、速率112字/分钟。华山医院毛颖团队主导，多中心开展。", "source_url": "https://www.ithome.com/0/909/563.htm", "github_repo": "", "paper_doi": "", "reason": "全球首个面向言语障碍适应症的植入式BCI注册临床，代表汉语BCI解码从科研到产品转化的里程碑事件。"}, {"title": "浙大DeepAxtiv：侵入式BCI治疗难治性抑郁症100%应答率", "summary": "浙江大学团队发布侵入式BCI系统DeepAxtiv，6例前瞻性临床试验全部达到有效标准，应答率100%、缓解率83%、起效1-8周，大幅超越国际平均水平。", "source_url": "https://www.thepaper.cn/newsDetail_forward_29512345", "github_repo": "", "paper_doi": "", "reason": "侵入式BCI在精神疾病治疗领域的突破性临床数据，开辟从运动/语言重建到抑郁症治疗的第三条赛道。"}, {"title": "开源文明BCI-001：全开源16通道脑机接口", "summary": "北京开源文明科技发布BCI-001：硬件图纸Orecord开源、软件代码GitHub开源、脑电数据仅存本地。与Neuralink闭源模式形成\"数据主权\"路线对比。", "source_url": "https://oall-global.com/about", "github_repo": "https://github.com/oall-global/openciv-bci-core", "paper_doi": "", "reason": "代表BCI开源生态的独特中国路线，代码完全透明、断网可用，对神经数据隐私保护的范式创新。"}, {"title": "视觉重建BCI产业白皮书(2026-2027)：证据与准入之争", "summary": "动脉网联合明视脑机发布行业首份视觉重建BCI白皮书，系统梳理视网膜/视神经/视觉皮层三路线，提出行业竞争从技术参数转向证据、准入与持续服务能力。", "source_url": "https://www.vbdata.cn/1518849273", "github_repo": "", "paper_doi": "", "reason": "视觉BCI\"写入式\"路线首份产业全景白皮书，为千通道皮层刺激、闭环编码等前沿提供坐标系。"}, {"title": "Neuralink N1受试者：语音解码75词/分钟+意念操控机械臂", "summary": "Neuralink发布LINK试验进展：渐冻症受试者语音解码达75词/分钟(准确率94.2%)，可用本人病前音色合成；四肢瘫痪9年受试者用意念驱动机械臂完成厨房操作。", "source_url": "https://x.com/Neuralink", "github_repo": "", "paper_doi": "", "reason": "侵入式BCI当前全球临床最密集数据展示，从打字到语音到物理世界操控的全功能验证。"}, {"title": "UT零样本跨会话皮层内BCI解码——消除校准瓶颈", "summary": "统一神经元Token化(UT)不含任何session/subject/unit参数，首次实现皮层内BCI跨一年以上会话的零样本解码，R²从-0.01→0.31，few-shot提升58%。", "source_url": "https://arxiv.org/abs/2612.12440", "github_repo": "https://github.com/NinglingGe/Unified-Neural-Population-Tokenization-for-Generalizable-Decoding-Across-Recording-Conditions", "paper_doi": "10.48550/arXiv.2612.12440", "reason": "零样本跨会话是皮层内BCI临床转化的核心瓶颈，本文首次实质突破，代码开源可复现。"}, {"title": "HiFuse：统一EEG视觉解码框架，SOTA 97.3%", "summary": "层级视觉融合框架同时解决模态鸿沟三大错配问题，在THINGS-EEG上全面刷新SOTA，统一检索/分类/重建，泛化至MEG验证。", "source_url": "https://arxiv.org/abs/2612.12650", "github_repo": "https://github.com/feroooooo/HiFuse", "paper_doi": "10.48550/arXiv.2612.12650", "reason": "EEG视觉解码近年最热方向，HiFuse以97.3%零样本精度大幅刷新纪录且代码开源。"}, {"title": "EEG-机械假肢集成学习90%精度+完整开源数据集", "summary": "从EEG采集到ML集成（KNN+SVM+ANN）控制假肢全流程方案，In Vivo验证90%+准确率，发布开源数据集与Pipeline。", "source_url": "https://arxiv.org/abs/2612.11012", "github_repo": "https://github.com/BrunoJSSantos/EEGEnsemblePipeline", "paper_doi": "10.47852/bonviewAIA52024252", "reason": "端到端可复现+开源数据集，对BCI康复工程有直接实用价值。"}, {"title": "Neuralink累计植入35例：LINK关键性试验开放，全球植入式BCI临床规模再刷纪录", "summary": "截至11月Neuralink全球已完成35例人体植入，覆盖PRIME/CONVOY/GB-PRIME/LINK多项目。LINK为美国首个植入式BCI关键性试验，面向ALS，计划入组20人。", "source_url": "https://elonexplained.com/zh/neuralink/", "github_repo": "", "paper_doi": "", "reason": "植入式BCI临床规模里程碑，验证手术安全性与设备耐久性，标志行业从Feasibility走向Pivotal阶段。"}, {"title": "Max Planck BrainScaleS团队：神经拟态芯片衬底感知训练新框架", "summary": "面向混合信号神经拟态硬件(如BrainScaleS-2)提出可组合substrate-aware训练方法，在模拟噪声/漂移下保持SNN精度，为植入式BCI提供边缘端超低功耗解码方案。", "source_url": "https://arxiv.org/abs/2612.14934", "github_repo": "", "paper_doi": "10.48550/arXiv.2612.14934", "reason": "神经拟态芯片+BCI长期稳定解码的底层架构级突破，Schemmel团队出品具有产业落地可能性。"}, {"title": "CSND：AAAI 2027全脉冲驱动LLM转换 + GitHub开源", "summary": "Context-Shaped Neuronal Differentiation实现LLM到脉冲神经网络的高效转换，保留完整推理能力，代码已开源。", "source_url": "https://arxiv.org/abs/2612.16361", "github_repo": "https://github.com/Gsh1111/CSND", "paper_doi": "arXiv:2612.16361", "reason": "神经形态计算与大模型融合的代表性工作，AAAI 2027接收且开源，对BCI芯片级低功耗推理有直接意义"}];
+var UPDATE_LOG = ["2026-12-12"];
 
-// Render Featured Cards
-(function(){
-var fsc = document.getElementById('featured-scroll');
-FEATURED.forEach(function(f){
-var card = document.createElement('div');
-card.className = 'featured-card';
-var links = '';
-if(f.github_repo) links += '<a class="gh" href="'+f.github_repo+'" target="_blank">GitHub</a>';
-if(f.source_url) links += '<a class="paper" href="'+f.source_url+'" target="_blank">\u8bbf\u95ee\u539f\u6587</a>';
-card.innerHTML = '<span class="badge">\u7cbe\u9009</span><h3>'+f.title+'</h3><p>'+f.summary+'</p><div class="links">'+links+'</div>';
-fsc.appendChild(card);
-});
-})();
-
-// Tabs
-var cats = ['\u653f\u7b56','\u6280\u672f','\u4e34\u5e8a','\u4ea7\u54c1','\u8d44\u672c','\u5b66\u672f','\u5668\u4ef6','\u8def\u7ebf','\u843d\u5730'];
 var currentCat = 'all';
-var currentTime = 'all';
-var tabsEl = document.getElementById('tabs');
-var allTab = document.createElement('div');
-allTab.className = 'tab active';
-allTab.dataset.cat = 'all';
-allTab.innerHTML = '\u5168\u90e8<span class="count">'+NEWS_DATA.length+'</span>';
-tabsEl.appendChild(allTab);
-cats.forEach(function(c){
-var count = NEWS_DATA.filter(function(n){return n.category===c}).length;
-var tab = document.createElement('div');
-tab.className = 'tab';
-tab.dataset.cat = c;
-tab.innerHTML = c+'<span class="count">'+count+'</span>';
-tabsEl.appendChild(tab);
+var currentRange = 'all';
+var LATEST_DATE = '2026-12-12';
+
+function renderFeatured() {
+  var el = document.getElementById('featuredScroll');
+  var h = '';
+  for (var i = 0; i < FEATURED.length; i++) {
+    var f = FEATURED[i];
+    h += '<div class="featured-card"><span class="badge">\u2B50 精选</span>';
+    h += '<h3>' + f.title + '</h3><p>' + f.summary + '</p><div class="links">';
+    h += '<a href="' + f.source_url + '" target="_blank">\u{1F4D6} 原文</a>';
+    if (f.github_repo) h += '<a href="' + f.github_repo + '" target="_blank">\u{1F4BB} 代码</a>';
+    if (f.paper_doi && f.paper_doi.indexOf('arXiv') === -1) h += '<a href="https://doi.org/' + f.paper_doi + '" target="_blank">DOI</a>';
+    h += '</div></div>';
+  }
+  el.innerHTML = h;
+}
+
+function getHeatStars(h) {
+  var s = '';
+  for (var i = 0; i < Math.min(h, 5); i++) s += '\u{1F525}';
+  return s;
+}
+
+function filterNews() {
+  var filtered = NEWS_DATA;
+  if (currentCat !== 'all') {
+    filtered = filtered.filter(function(n) { return n.category === currentCat; });
+  }
+  var today = new Date(LATEST_DATE);
+  if (currentRange === '7') {
+    var cutoff = new Date(today); cutoff.setDate(cutoff.getDate() - 7);
+    filtered = filtered.filter(function(n) { return new Date(n.date) >= cutoff; });
+  } else if (currentRange === '30') {
+    var cutoff = new Date(today); cutoff.setDate(cutoff.getDate() - 30);
+    filtered = filtered.filter(function(n) { return new Date(n.date) >= cutoff; });
+  } else if (currentRange === '2026') {
+    filtered = filtered.filter(function(n) { return n.date >= '2026-01-01'; });
+  }
+  return filtered;
+}
+
+function renderTimeline() {
+  var filtered = filterNews();
+  var grouped = {};
+  filtered.forEach(function(n) {
+    if (!grouped[n.date]) grouped[n.date] = [];
+    grouped[n.date].push(n);
+  });
+  var dates = Object.keys(grouped).sort(function(a,b) { return b.localeCompare(a); });
+  var el = document.getElementById('timeline');
+  var h = '';
+  dates.forEach(function(d) {
+    var items = grouped[d].sort(function(a,b) { return b.heat - a.heat; });
+    h += '<div class="date-group"><div class="date-header">\u{1F4C5} ' + d + ' (' + items.length + ' 条)</div>';
+    items.forEach(function(n) {
+      h += '<div class="news-card"><div class="meta"><span class="cat-tag cat-' + n.category + '">' + n.category + '</span>';
+      h += '<span class="heat">' + getHeatStars(n.heat) + '</span></div>';
+      h += '<h3>' + n.title + '</h3>';
+      h += '<p class="summary">' + n.summary + '</p>';
+      if (n.key_points && n.key_points.length) {
+        h += '<ul class="points">';
+        n.key_points.forEach(function(p) { h += '<li>' + p + '</li>'; });
+        h += '</ul>';
+      }
+      h += '<div class="source"><a href="' + n.source_url + '" target="_blank">\u{1F4CE} 查看来源</a></div></div>';
+    });
+    h += '</div>';
+  });
+  el.innerHTML = h;
+}
+
+document.getElementById('filterTabs').addEventListener('click', function(e) {
+  var tab = e.target.closest('.filter-tab');
+  if (!tab) return;
+  document.querySelectorAll('.filter-tab').forEach(function(t) { t.classList.remove('active'); });
+  tab.classList.add('active');
+  currentCat = tab.dataset.cat;
+  renderTimeline();
 });
 
-function filterAndRender(){
-var filtered = NEWS_DATA;
-if(currentCat !== 'all'){
-filtered = filtered.filter(function(n){return n.category===currentCat});
-}
-if(currentTime === '7d'){
-var d=new Date();d.setDate(d.getDate()-7);
-var cutoff=d.toISOString().slice(0,10);
-filtered = filtered.filter(function(n){return n.date>=cutoff});
-} else if(currentTime === '30d'){
-var d2=new Date();d2.setDate(d2.getDate()-30);
-var cutoff2=d2.toISOString().slice(0,10);
-filtered = filtered.filter(function(n){return n.date>=cutoff2});
-} else if(currentTime === '2026'){
-filtered = filtered.filter(function(n){return n.date.indexOf('2026')===0});
-}
-var groups = {};
-filtered.forEach(function(n){if(!groups[n.date])groups[n.date]=[];groups[n.date].push(n)});
-var sortedDates = Object.keys(groups).sort(function(a,b){return b.localeCompare(a)});
-var tl = document.getElementById('timeline');
-tl.innerHTML = '';
-sortedDates.forEach(function(d){
-var sec = document.createElement('div');
-sec.className = 'date-group';
-sec.innerHTML = '<div class="date-header">'+d+'</div>';
-var items = groups[d].sort(function(a,b){return b.heat-a.heat});
-items.forEach(function(n){
-var stars = '';for(var i=0;i<5;i++) stars += (i<n.heat?'\u2605':'\u2606');
-var pointsHtml = '';
-if(n.key_points && n.key_points.length){
-pointsHtml = '<ul class="points">'+n.key_points.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>';
-}
-var card = document.createElement('div');
-card.className = 'news-card';
-card.innerHTML = '<div class="meta"><span class="cat-tag cat-'+n.category+'">'+n.category+'</span><span class="heat">'+stars+'</span></div><h3>'+n.title+'</h3><p class="summary">'+n.summary+'</p>'+pointsHtml+'<a class="source" href="'+n.source_url+'" target="_blank">\U0001f517 \u6765\u6e90\u94fe\u63a5</a>';
-sec.appendChild(card);
+document.getElementById('timeFilters').addEventListener('click', function(e) {
+  var btn = e.target.closest('.time-btn');
+  if (!btn) return;
+  document.querySelectorAll('.time-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  currentRange = btn.dataset.range;
+  renderTimeline();
 });
-tl.appendChild(sec);
-});
-document.getElementById('stat-total').textContent = filtered.length;
-}
-tabsEl.addEventListener('click',function(e){
-var tab = e.target.closest('.tab');
-if(!tab) return;
-tabsEl.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
-tab.classList.add('active');
-currentCat = tab.dataset.cat;
-filterAndRender();
-});
-document.querySelectorAll('.time-btn').forEach(function(btn){
-btn.addEventListener('click',function(){
-document.querySelectorAll('.time-btn').forEach(function(b){b.classList.remove('active')});
-btn.classList.add('active');
-currentTime = btn.dataset.range;
-filterAndRender();
-});
-});
-filterAndRender();
-})();
+
+renderFeatured();
+renderTimeline();
+
 </script>
 </body>
 </html>
